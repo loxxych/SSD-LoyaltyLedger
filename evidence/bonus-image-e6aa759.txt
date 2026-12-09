@@ -1,0 +1,21 @@
+Source: e6aa7598af15985cf6389414356879bf1684b7d9
+Docker 29.1.2
+Docker Compose version v2.40.3-desktop.1
+Image: sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238 linux/arm64
+app and orderstub both use this image ID
+postgres (PostgreSQL) 17.11
+GET /readyz: HTTP 200
+POST /api/user/register: HTTP 200
+GET /api/user/balance: HTTP 200
+POST /api/user/orders: HTTP 202
+GET /api/user/balance: HTTP 200
+POST /api/user/orders: HTTP 200
+GET /api/user/balance: HTTP 200
+Accrual and repeated submission: 50.00
+POST /api/user/balance/withdraw: HTTP 200
+POST /api/user/balance/withdraw: HTTP 200
+POST /api/user/balance/withdraw: HTTP 409
+GET /api/user/balance: HTTP 200
+GET /api/user/withdrawals: HTTP 200
+Withdrawal and retry: balance 30.00, withdrawn 20.00, history contains 1 entry
+PASS
