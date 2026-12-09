@@ -7,4 +7,3 @@
 /orderstub
 coverage*
 *.log
-/artifacts/*.tar.gz

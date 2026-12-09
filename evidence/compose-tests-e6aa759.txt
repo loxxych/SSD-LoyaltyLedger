@@ -1,0 +1,603 @@
+Source: e6aa7598af15985cf6389414356879bf1684b7d9
+Compose test container: go test -race -count=1 -v ./...; go vet ./...; go build ./...
+postgres (PostgreSQL) 17.11
+ Volume loyaltyledger-ek3-e6aa759-tests-1796855679_go_modules  Creating
+ Volume loyaltyledger-ek3-e6aa759-tests-1796855679_go_modules  Created
+ Container loyaltyledger-ek3-e6aa759-tests-1796855679-postgres-1  Running
+go version go1.26.12 linux/arm64
+?   	loyaltyledger/cmd/orderstub	[no test files]
+?   	loyaltyledger/cmd/server	[no test files]
+=== RUN   TestTokens
+--- PASS: TestTokens (0.00s)
+PASS
+ok  	loyaltyledger/internal/auth	1.009s
+=== RUN   TestLoadConfiguration
+--- PASS: TestLoadConfiguration (0.00s)
+PASS
+ok  	loyaltyledger/internal/config	1.016s
+=== RUN   TestMoneyExactDecimals
+--- PASS: TestMoneyExactDecimals (0.00s)
+PASS
+ok  	loyaltyledger/internal/domain	1.010s
+=== RUN   TestRegisterStrictInput
+--- PASS: TestRegisterStrictInput (0.00s)
+=== RUN   TestOrderErrorCodes
+2026/12/09 22:34:54 request failed: private DB error
+--- PASS: TestOrderErrorCodes (0.00s)
+=== RUN   TestEmptyOrdersHaveNoBody
+--- PASS: TestEmptyOrdersHaveNoBody (0.00s)
+=== RUN   TestExportDownloadsCSV
+--- PASS: TestExportDownloadsCSV (0.00s)
+PASS
+ok  	loyaltyledger/internal/handler	1.014s
+=== RUN   TestRoleBoundary
+=== RUN   TestRoleBoundary/anonymous
+=== RUN   TestRoleBoundary/user_denied
+=== RUN   TestRoleBoundary/admin_allowed
+=== RUN   TestRoleBoundary/raw_token_compatibility
+=== RUN   TestRoleBoundary/blocked
+=== RUN   TestRoleBoundary/invalid
+=== RUN   TestRoleBoundary/malformed_header
+--- PASS: TestRoleBoundary (0.00s)
+    --- PASS: TestRoleBoundary/anonymous (0.00s)
+    --- PASS: TestRoleBoundary/user_denied (0.00s)
+    --- PASS: TestRoleBoundary/admin_allowed (0.00s)
+    --- PASS: TestRoleBoundary/raw_token_compatibility (0.00s)
+    --- PASS: TestRoleBoundary/blocked (0.00s)
+    --- PASS: TestRoleBoundary/invalid (0.00s)
+    --- PASS: TestRoleBoundary/malformed_header (0.00s)
+PASS
+ok  	loyaltyledger/internal/middleware	1.009s
+=== RUN   TestClientContract
+=== RUN   TestClientContract/success
+=== RUN   TestClientContract/missing
+=== RUN   TestClientContract/rate_limit
+=== RUN   TestClientContract/outage
+=== RUN   TestClientContract/auth_error
+=== RUN   TestClientContract/wrong_number
+=== RUN   TestClientContract/missing_amount
+=== RUN   TestClientContract/bad_state
+=== RUN   TestClientContract/negative_amount
+=== RUN   TestClientContract/bad_JSON
+--- PASS: TestClientContract (0.01s)
+    --- PASS: TestClientContract/success (0.00s)
+    --- PASS: TestClientContract/missing (0.00s)
+    --- PASS: TestClientContract/rate_limit (0.00s)
+    --- PASS: TestClientContract/outage (0.00s)
+    --- PASS: TestClientContract/auth_error (0.00s)
+    --- PASS: TestClientContract/wrong_number (0.00s)
+    --- PASS: TestClientContract/missing_amount (0.00s)
+    --- PASS: TestClientContract/bad_state (0.00s)
+    --- PASS: TestClientContract/negative_amount (0.00s)
+    --- PASS: TestClientContract/bad_JSON (0.00s)
+=== RUN   TestClientTimeout
+--- PASS: TestClientTimeout (0.02s)
+PASS
+ok  	loyaltyledger/internal/orders	1.039s
+?   	loyaltyledger/internal/router	[no test files]
+=== RUN   TestCreateOrderTrustBoundary
+=== RUN   TestCreateOrderTrustBoundary/valid
+=== RUN   TestCreateOrderTrustBoundary/wrong_owner
+=== RUN   TestCreateOrderTrustBoundary/cancelled
+=== RUN   TestCreateOrderTrustBoundary/missing
+=== RUN   TestCreateOrderTrustBoundary/unavailable
+=== RUN   TestCreateOrderTrustBoundary/bad_number
+--- PASS: TestCreateOrderTrustBoundary (0.00s)
+    --- PASS: TestCreateOrderTrustBoundary/valid (0.00s)
+    --- PASS: TestCreateOrderTrustBoundary/wrong_owner (0.00s)
+    --- PASS: TestCreateOrderTrustBoundary/cancelled (0.00s)
+    --- PASS: TestCreateOrderTrustBoundary/missing (0.00s)
+    --- PASS: TestCreateOrderTrustBoundary/unavailable (0.00s)
+    --- PASS: TestCreateOrderTrustBoundary/bad_number (0.00s)
+=== RUN   TestCreateOrderDuplicateWithoutRemote
+--- PASS: TestCreateOrderDuplicateWithoutRemote (0.00s)
+=== RUN   TestWorkerUsesRealState
+=== RUN   TestWorkerUsesRealState/completed
+=== RUN   TestWorkerUsesRealState/paid
+=== RUN   TestWorkerUsesRealState/created
+=== RUN   TestWorkerUsesRealState/cancelled
+=== RUN   TestWorkerUsesRealState/owner_changed
+=== RUN   TestWorkerUsesRealState/missing
+=== RUN   TestWorkerUsesRealState/timeout
+=== RUN   TestWorkerUsesRealState/bad_response
+--- PASS: TestWorkerUsesRealState (0.00s)
+    --- PASS: TestWorkerUsesRealState/completed (0.00s)
+    --- PASS: TestWorkerUsesRealState/paid (0.00s)
+    --- PASS: TestWorkerUsesRealState/created (0.00s)
+    --- PASS: TestWorkerUsesRealState/cancelled (0.00s)
+    --- PASS: TestWorkerUsesRealState/owner_changed (0.00s)
+    --- PASS: TestWorkerUsesRealState/missing (0.00s)
+    --- PASS: TestWorkerUsesRealState/timeout (0.00s)
+    --- PASS: TestWorkerUsesRealState/bad_response (0.00s)
+=== RUN   TestWithdrawalValidation
+=== RUN   TestWithdrawalValidation/valid
+=== RUN   TestWithdrawalValidation/zero
+=== RUN   TestWithdrawalValidation/negative
+=== RUN   TestWithdrawalValidation/over_order_amount
+=== RUN   TestWithdrawalValidation/foreign_order
+=== RUN   TestWithdrawalValidation/already_paid
+--- PASS: TestWithdrawalValidation (0.00s)
+    --- PASS: TestWithdrawalValidation/valid (0.00s)
+    --- PASS: TestWithdrawalValidation/zero (0.00s)
+    --- PASS: TestWithdrawalValidation/negative (0.00s)
+    --- PASS: TestWithdrawalValidation/over_order_amount (0.00s)
+    --- PASS: TestWithdrawalValidation/foreign_order (0.00s)
+    --- PASS: TestWithdrawalValidation/already_paid (0.00s)
+=== RUN   TestCommittedWithdrawalRetry
+--- PASS: TestCommittedWithdrawalRetry (0.00s)
+=== RUN   TestRegistrationAndLogin
+--- PASS: TestRegistrationAndLogin (3.69s)
+PASS
+ok  	loyaltyledger/internal/service	4.702s
+=== RUN   TestM1AuthenticationRequiredMatrix
+2026/12/09 22:34:56 POST /api/user/register status=200 duration=623.626167ms
+2026/12/09 22:34:57 POST /api/user/register status=200 duration=628.528501ms
+2026/12/09 22:34:57 POST /api/user/login status=200 duration=600.33725ms
+2026/12/09 22:34:58 POST /api/user/login status=200 duration=601.043751ms
+2026/12/09 22:34:58 POST /api/user/login status=200 duration=587.037916ms
+2026/12/09 22:34:58 GET /api/user/me status=200 duration=810.042µs
+2026/12/09 22:34:58 GET /api/user/me status=200 duration=274.375µs
+2026/12/09 22:34:58 GET /api/user/me status=200 duration=323.917µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/absent
+2026/12/09 22:34:58 GET /api/admin/users status=401 duration=139µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/empty-bearer
+2026/12/09 22:34:58 GET /api/admin/users status=401 duration=40.333µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/basic
+2026/12/09 22:34:58 GET /api/admin/users status=401 duration=12.709µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/malformed
+2026/12/09 22:34:58 GET /api/admin/users status=401 duration=20.459µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/short-token
+2026/12/09 22:34:58 GET /api/admin/users status=401 duration=13.708µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/unknown-token
+2026/12/09 22:34:58 GET /api/admin/users status=401 duration=170.458µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/modified-token
+2026/12/09 22:34:58 GET /api/admin/users status=401 duration=187.791µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/hash-instead-of-token
+2026/12/09 22:34:58 GET /api/admin/users status=401 duration=176.584µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/absent
+2026/12/09 22:34:58 GET /api/admin/orders status=401 duration=13.083µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/empty-bearer
+2026/12/09 22:34:58 GET /api/admin/orders status=401 duration=14.958µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/basic
+2026/12/09 22:34:58 GET /api/admin/orders status=401 duration=14.792µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/malformed
+2026/12/09 22:34:58 GET /api/admin/orders status=401 duration=19µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/short-token
+2026/12/09 22:34:58 GET /api/admin/orders status=401 duration=15.708µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/unknown-token
+2026/12/09 22:34:58 GET /api/admin/orders status=401 duration=227.541µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/modified-token
+2026/12/09 22:34:58 GET /api/admin/orders status=401 duration=174.5µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/hash-instead-of-token
+2026/12/09 22:34:58 GET /api/admin/orders status=401 duration=166.459µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/absent
+2026/12/09 22:34:58 GET /api/admin/stats status=401 duration=12.709µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/empty-bearer
+2026/12/09 22:34:58 GET /api/admin/stats status=401 duration=11.583µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/basic
+2026/12/09 22:34:58 GET /api/admin/stats status=401 duration=10.917µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/malformed
+2026/12/09 22:34:58 GET /api/admin/stats status=401 duration=15.167µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/short-token
+2026/12/09 22:34:58 GET /api/admin/stats status=401 duration=18.75µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/unknown-token
+2026/12/09 22:34:58 GET /api/admin/stats status=401 duration=197.667µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/modified-token
+2026/12/09 22:34:58 GET /api/admin/stats status=401 duration=225.792µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/hash-instead-of-token
+2026/12/09 22:34:58 GET /api/admin/stats status=401 duration=180.541µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/absent
+2026/12/09 22:34:58 GET /api/admin/stats/export status=401 duration=12.958µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/empty-bearer
+2026/12/09 22:34:58 GET /api/admin/stats/export status=401 duration=29.792µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/basic
+2026/12/09 22:34:58 GET /api/admin/stats/export status=401 duration=11.708µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/malformed
+2026/12/09 22:34:58 GET /api/admin/stats/export status=401 duration=14.375µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/short-token
+2026/12/09 22:34:58 GET /api/admin/stats/export status=401 duration=17.042µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/unknown-token
+2026/12/09 22:34:58 GET /api/admin/stats/export status=401 duration=206.083µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/modified-token
+2026/12/09 22:34:58 GET /api/admin/stats/export status=401 duration=179.209µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/hash-instead-of-token
+2026/12/09 22:34:58 GET /api/admin/stats/export status=401 duration=179.458µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/absent
+2026/12/09 22:34:58 POST /api/stats/export status=401 duration=16.625µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/empty-bearer
+2026/12/09 22:34:58 POST /api/stats/export status=401 duration=10.959µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/basic
+2026/12/09 22:34:58 POST /api/stats/export status=401 duration=12.25µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/malformed
+2026/12/09 22:34:58 POST /api/stats/export status=401 duration=10.458µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/short-token
+2026/12/09 22:34:58 POST /api/stats/export status=401 duration=16.333µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/unknown-token
+2026/12/09 22:34:58 POST /api/stats/export status=401 duration=195.208µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/modified-token
+2026/12/09 22:34:58 POST /api/stats/export status=401 duration=218.792µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/hash-instead-of-token
+2026/12/09 22:34:58 POST /api/stats/export status=401 duration=193.916µs
+=== RUN   TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/absent
+2026/12/09 22:34:58 PATCH /api/admin/users/3/block status=401 duration=11.875µs
+=== RUN   TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/empty-bearer
+2026/12/09 22:34:58 PATCH /api/admin/users/3/block status=401 duration=12.166µs
+=== RUN   TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/basic
+2026/12/09 22:34:58 PATCH /api/admin/users/3/block status=401 duration=13.333µs
+=== RUN   TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/malformed
+2026/12/09 22:34:58 PATCH /api/admin/users/3/block status=401 duration=14.875µs
+=== RUN   TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/short-token
+2026/12/09 22:34:58 PATCH /api/admin/users/3/block status=401 duration=12.417µs
+=== RUN   TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/unknown-token
+2026/12/09 22:34:58 PATCH /api/admin/users/3/block status=401 duration=196.625µs
+=== RUN   TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/modified-token
+2026/12/09 22:34:58 PATCH /api/admin/users/3/block status=401 duration=210.958µs
+=== RUN   TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/hash-instead-of-token
+2026/12/09 22:34:58 PATCH /api/admin/users/3/block status=401 duration=178.042µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/absent
+2026/12/09 22:34:58 GET /api/user/orders status=401 duration=12.375µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/empty-bearer
+2026/12/09 22:34:58 GET /api/user/orders status=401 duration=11.541µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/basic
+2026/12/09 22:34:58 GET /api/user/orders status=401 duration=10.792µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/malformed
+2026/12/09 22:34:58 GET /api/user/orders status=401 duration=12µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/short-token
+2026/12/09 22:34:58 GET /api/user/orders status=401 duration=12.875µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/unknown-token
+2026/12/09 22:34:58 GET /api/user/orders status=401 duration=213.292µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/modified-token
+2026/12/09 22:34:58 GET /api/user/orders status=401 duration=190.958µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/hash-instead-of-token
+2026/12/09 22:34:58 GET /api/user/orders status=401 duration=205.042µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/absent
+2026/12/09 22:34:58 POST /api/user/orders status=401 duration=23.375µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/empty-bearer
+2026/12/09 22:34:58 POST /api/user/orders status=401 duration=21.333µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/basic
+2026/12/09 22:34:58 POST /api/user/orders status=401 duration=16.75µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/malformed
+2026/12/09 22:34:58 POST /api/user/orders status=401 duration=26µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/short-token
+2026/12/09 22:34:58 POST /api/user/orders status=401 duration=17.833µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/unknown-token
+2026/12/09 22:34:58 POST /api/user/orders status=401 duration=205.958µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/modified-token
+2026/12/09 22:34:58 POST /api/user/orders status=401 duration=214.291µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/hash-instead-of-token
+2026/12/09 22:34:58 POST /api/user/orders status=401 duration=240.5µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/absent
+2026/12/09 22:34:58 GET /api/user/balance status=401 duration=11.708µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/empty-bearer
+2026/12/09 22:34:58 GET /api/user/balance status=401 duration=18.25µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/basic
+2026/12/09 22:34:58 GET /api/user/balance status=401 duration=14.667µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/malformed
+2026/12/09 22:34:58 GET /api/user/balance status=401 duration=14.083µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/short-token
+2026/12/09 22:34:58 GET /api/user/balance status=401 duration=20.375µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/unknown-token
+2026/12/09 22:34:58 GET /api/user/balance status=401 duration=300.875µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/modified-token
+2026/12/09 22:34:58 GET /api/user/balance status=401 duration=463.333µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/hash-instead-of-token
+2026/12/09 22:34:58 GET /api/user/balance status=401 duration=597.542µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/absent
+2026/12/09 22:34:58 POST /api/user/balance/withdraw status=401 duration=21.791µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/empty-bearer
+2026/12/09 22:34:58 POST /api/user/balance/withdraw status=401 duration=20.667µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/basic
+2026/12/09 22:34:58 POST /api/user/balance/withdraw status=401 duration=21.208µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/malformed
+2026/12/09 22:34:59 POST /api/user/balance/withdraw status=401 duration=62.334µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/short-token
+2026/12/09 22:34:59 POST /api/user/balance/withdraw status=401 duration=20.792µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/unknown-token
+2026/12/09 22:34:59 POST /api/user/balance/withdraw status=401 duration=280µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/modified-token
+2026/12/09 22:34:59 POST /api/user/balance/withdraw status=401 duration=275.125µs
+=== RUN   TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/hash-instead-of-token
+2026/12/09 22:34:59 POST /api/user/balance/withdraw status=401 duration=213.084µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/absent
+2026/12/09 22:34:59 GET /api/user/withdrawals status=401 duration=35.291µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/empty-bearer
+2026/12/09 22:34:59 GET /api/user/withdrawals status=401 duration=19.333µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/basic
+2026/12/09 22:34:59 GET /api/user/withdrawals status=401 duration=20.834µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/malformed
+2026/12/09 22:34:59 GET /api/user/withdrawals status=401 duration=19.583µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/short-token
+2026/12/09 22:34:59 GET /api/user/withdrawals status=401 duration=19.375µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/unknown-token
+2026/12/09 22:34:59 GET /api/user/withdrawals status=401 duration=231.667µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/modified-token
+2026/12/09 22:34:59 GET /api/user/withdrawals status=401 duration=191.834µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/hash-instead-of-token
+2026/12/09 22:34:59 GET /api/user/withdrawals status=401 duration=157.541µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/me/absent
+2026/12/09 22:34:59 GET /api/user/me status=401 duration=14.916µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/me/empty-bearer
+2026/12/09 22:34:59 GET /api/user/me status=401 duration=33.583µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/me/basic
+2026/12/09 22:34:59 GET /api/user/me status=401 duration=19.583µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/me/malformed
+2026/12/09 22:34:59 GET /api/user/me status=401 duration=22.875µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/me/short-token
+2026/12/09 22:34:59 GET /api/user/me status=401 duration=20.625µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/me/unknown-token
+2026/12/09 22:34:59 GET /api/user/me status=401 duration=528.417µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/me/modified-token
+2026/12/09 22:34:59 GET /api/user/me status=401 duration=418.041µs
+=== RUN   TestM1AuthenticationRequiredMatrix/GET_/api/user/me/hash-instead-of-token
+2026/12/09 22:34:59 GET /api/user/me status=401 duration=299.959µs
+--- PASS: TestM1AuthenticationRequiredMatrix (4.11s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/users/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/orders/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/admin/stats/export/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/stats/export/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/PATCH_/api/admin/users/3/block/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/orders/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/orders/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/balance/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/POST_/api/user/balance/withdraw/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/withdrawals/hash-instead-of-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/me/absent (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/me/empty-bearer (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/me/basic (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/me/malformed (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/me/short-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/me/unknown-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/me/modified-token (0.00s)
+    --- PASS: TestM1AuthenticationRequiredMatrix/GET_/api/user/me/hash-instead-of-token (0.00s)
+=== RUN   TestM1UserCannotAccessAdminRoutes
+2026/12/09 22:35:00 POST /api/user/register status=200 duration=611.638166ms
+2026/12/09 22:35:00 POST /api/user/register status=200 duration=608.704167ms
+2026/12/09 22:35:01 POST /api/user/login status=200 duration=589.75975ms
+2026/12/09 22:35:02 POST /api/user/login status=200 duration=583.027417ms
+2026/12/09 22:35:02 POST /api/user/login status=200 duration=591.930708ms
+=== RUN   TestM1UserCannotAccessAdminRoutes/GET_/api/admin/users
+2026/12/09 22:35:02 GET /api/admin/users status=403 duration=456.75µs
+=== RUN   TestM1UserCannotAccessAdminRoutes/GET_/api/admin/orders
+2026/12/09 22:35:02 GET /api/admin/orders status=403 duration=212.417µs
+=== RUN   TestM1UserCannotAccessAdminRoutes/GET_/api/admin/stats
+2026/12/09 22:35:02 GET /api/admin/stats status=403 duration=209.917µs
+=== RUN   TestM1UserCannotAccessAdminRoutes/GET_/api/admin/stats/export
+2026/12/09 22:35:02 GET /api/admin/stats/export status=403 duration=213.709µs
+=== RUN   TestM1UserCannotAccessAdminRoutes/POST_/api/stats/export
+2026/12/09 22:35:02 POST /api/stats/export status=403 duration=169.5µs
+=== RUN   TestM1UserCannotAccessAdminRoutes/PATCH_/api/admin/users/3/block
+2026/12/09 22:35:02 PATCH /api/admin/users/3/block status=403 duration=196.25µs
+2026/12/09 22:35:02 PATCH /api/admin/users/3/block status=403 duration=197.417µs
+2026/12/09 22:35:02 GET /api/user/me status=200 duration=242.084µs
+--- PASS: TestM1UserCannotAccessAdminRoutes (3.67s)
+    --- PASS: TestM1UserCannotAccessAdminRoutes/GET_/api/admin/users (0.00s)
+    --- PASS: TestM1UserCannotAccessAdminRoutes/GET_/api/admin/orders (0.00s)
+    --- PASS: TestM1UserCannotAccessAdminRoutes/GET_/api/admin/stats (0.00s)
+    --- PASS: TestM1UserCannotAccessAdminRoutes/GET_/api/admin/stats/export (0.00s)
+    --- PASS: TestM1UserCannotAccessAdminRoutes/POST_/api/stats/export (0.00s)
+    --- PASS: TestM1UserCannotAccessAdminRoutes/PATCH_/api/admin/users/3/block (0.00s)
+=== RUN   TestM1AdminPositiveControls
+2026/12/09 22:35:04 POST /api/user/register status=200 duration=645.613417ms
+2026/12/09 22:35:04 POST /api/user/register status=200 duration=592.382709ms
+2026/12/09 22:35:05 POST /api/user/login status=200 duration=735.191792ms
+2026/12/09 22:35:05 POST /api/user/login status=200 duration=589.32625ms
+2026/12/09 22:35:06 POST /api/user/login status=200 duration=628.64675ms
+=== RUN   TestM1AdminPositiveControls/GET_/api/admin/users
+2026/12/09 22:35:06 GET /api/admin/users status=200 duration=1.071458ms
+=== RUN   TestM1AdminPositiveControls/GET_/api/admin/orders
+2026/12/09 22:35:06 GET /api/admin/orders status=200 duration=734.125µs
+=== RUN   TestM1AdminPositiveControls/GET_/api/admin/stats
+2026/12/09 22:35:06 GET /api/admin/stats status=200 duration=1.544625ms
+=== RUN   TestM1AdminPositiveControls/GET_/api/admin/stats/export
+2026/12/09 22:35:06 GET /api/admin/stats/export status=200 duration=909.958µs
+=== RUN   TestM1AdminPositiveControls/POST_/api/stats/export
+2026/12/09 22:35:06 POST /api/stats/export status=200 duration=959.834µs
+2026/12/09 22:35:06 PATCH /api/admin/users/3/block status=204 duration=1.278875ms
+2026/12/09 22:35:06 PATCH /api/admin/users/3/block status=204 duration=831.792µs
+=== RUN   TestM1AdminPositiveControls/admin_denied/GET_/api/user/orders
+2026/12/09 22:35:06 GET /api/user/orders status=403 duration=204.5µs
+=== RUN   TestM1AdminPositiveControls/admin_denied/POST_/api/user/orders
+2026/12/09 22:35:06 POST /api/user/orders status=403 duration=205.708µs
+=== RUN   TestM1AdminPositiveControls/admin_denied/GET_/api/user/balance
+2026/12/09 22:35:06 GET /api/user/balance status=403 duration=229.584µs
+=== RUN   TestM1AdminPositiveControls/admin_denied/POST_/api/user/balance/withdraw
+2026/12/09 22:35:06 POST /api/user/balance/withdraw status=403 duration=210.541µs
+=== RUN   TestM1AdminPositiveControls/admin_denied/GET_/api/user/withdrawals
+2026/12/09 22:35:06 GET /api/user/withdrawals status=403 duration=185.458µs
+2026/12/09 22:35:06 GET /api/user/me status=200 duration=258.291µs
+--- PASS: TestM1AdminPositiveControls (3.94s)
+    --- PASS: TestM1AdminPositiveControls/GET_/api/admin/users (0.01s)
+    --- PASS: TestM1AdminPositiveControls/GET_/api/admin/orders (0.00s)
+    --- PASS: TestM1AdminPositiveControls/GET_/api/admin/stats (0.00s)
+    --- PASS: TestM1AdminPositiveControls/GET_/api/admin/stats/export (0.00s)
+    --- PASS: TestM1AdminPositiveControls/POST_/api/stats/export (0.00s)
+    --- PASS: TestM1AdminPositiveControls/admin_denied/GET_/api/user/orders (0.00s)
+    --- PASS: TestM1AdminPositiveControls/admin_denied/POST_/api/user/orders (0.00s)
+    --- PASS: TestM1AdminPositiveControls/admin_denied/GET_/api/user/balance (0.00s)
+    --- PASS: TestM1AdminPositiveControls/admin_denied/POST_/api/user/balance/withdraw (0.00s)
+    --- PASS: TestM1AdminPositiveControls/admin_denied/GET_/api/user/withdrawals (0.00s)
+=== RUN   TestM1NoPrivilegeEscalation
+2026/12/09 22:35:07 POST /api/user/register status=200 duration=607.801042ms
+2026/12/09 22:35:08 POST /api/user/register status=200 duration=595.419417ms
+2026/12/09 22:35:09 POST /api/user/login status=200 duration=620.511292ms
+2026/12/09 22:35:09 POST /api/user/login status=200 duration=592.517417ms
+2026/12/09 22:35:10 POST /api/user/login status=200 duration=588.580834ms
+2026/12/09 22:35:10 POST /api/user/register status=400 duration=82.75µs
+2026/12/09 22:35:10 POST /api/user/register status=400 duration=31.125µs
+2026/12/09 22:35:10 POST /api/user/register status=400 duration=30µs
+2026/12/09 22:35:10 GET /api/admin/users status=403 duration=340.25µs
+2026/12/09 22:35:10 GET /api/user/me status=200 duration=323.625µs
+--- PASS: TestM1NoPrivilegeEscalation (4.28s)
+=== RUN   TestM1SessionLifecycleAndCredentialStorage
+2026/12/09 22:35:12 POST /api/user/register status=200 duration=592.040917ms
+2026/12/09 22:35:12 POST /api/user/register status=200 duration=602.202709ms
+2026/12/09 22:35:13 POST /api/user/login status=200 duration=604.031667ms
+2026/12/09 22:35:13 POST /api/user/login status=200 duration=597.733625ms
+2026/12/09 22:35:14 POST /api/user/login status=200 duration=686.382626ms
+2026/12/09 22:35:16 POST /api/user/login status=401 duration=596.541083ms
+2026/12/09 22:35:18 POST /api/user/login status=401 duration=588.104208ms
+2026/12/09 22:35:20 POST /api/user/login status=401 duration=594.288625ms
+2026/12/09 22:35:20 POST /api/user/login status=401 duration=266.541µs
+2026/12/09 22:35:20 POST /api/user/login status=200 duration=593.610583ms
+2026/12/09 22:35:20 GET /api/user/me status=200 duration=1.122375ms
+2026/12/09 22:35:20 GET /api/user/me status=200 duration=332.875µs
+2026/12/09 22:35:20 GET /api/user/me status=401 duration=272.084µs
+2026/12/09 22:35:20 GET /api/user/me status=200 duration=314.459µs
+2026/12/09 22:35:21 POST /api/user/login status=200 duration=593.391042ms
+2026/12/09 22:35:21 PATCH /api/admin/users/2/block status=204 duration=1.241458ms
+2026/12/09 22:35:21 GET /api/admin/users status=401 duration=208.625µs
+2026/12/09 22:35:21 GET /api/admin/orders status=401 duration=172.625µs
+2026/12/09 22:35:21 GET /api/admin/stats status=401 duration=160µs
+2026/12/09 22:35:21 GET /api/admin/stats/export status=401 duration=166.416µs
+2026/12/09 22:35:21 POST /api/stats/export status=401 duration=169.75µs
+2026/12/09 22:35:21 PATCH /api/admin/users/3/block status=401 duration=144.625µs
+2026/12/09 22:35:21 GET /api/user/orders status=401 duration=148.625µs
+2026/12/09 22:35:21 POST /api/user/orders status=401 duration=143.75µs
+2026/12/09 22:35:21 GET /api/user/balance status=401 duration=165.583µs
+2026/12/09 22:35:21 POST /api/user/balance/withdraw status=401 duration=144µs
+2026/12/09 22:35:21 GET /api/user/withdrawals status=401 duration=149.792µs
+2026/12/09 22:35:21 GET /api/user/me status=401 duration=162.625µs
+2026/12/09 22:35:21 GET /api/admin/users status=401 duration=142.125µs
+2026/12/09 22:35:21 GET /api/admin/orders status=401 duration=128.042µs
+2026/12/09 22:35:21 GET /api/admin/stats status=401 duration=159.459µs
+2026/12/09 22:35:21 GET /api/admin/stats/export status=401 duration=169.416µs
+2026/12/09 22:35:21 POST /api/stats/export status=401 duration=148.791µs
+2026/12/09 22:35:21 PATCH /api/admin/users/3/block status=401 duration=141.292µs
+2026/12/09 22:35:21 GET /api/user/orders status=401 duration=157.75µs
+2026/12/09 22:35:21 POST /api/user/orders status=401 duration=146.625µs
+2026/12/09 22:35:21 GET /api/user/balance status=401 duration=137.042µs
+2026/12/09 22:35:21 POST /api/user/balance/withdraw status=401 duration=163.542µs
+2026/12/09 22:35:21 GET /api/user/withdrawals status=401 duration=198.5µs
+2026/12/09 22:35:21 GET /api/user/me status=401 duration=186.666µs
+2026/12/09 22:35:21 POST /api/user/login status=403 duration=588.0595ms
+2026/12/09 22:35:21 PATCH /api/admin/users/2/block status=204 duration=1.7565ms
+2026/12/09 22:35:21 GET /api/user/me status=401 duration=247.125µs
+2026/12/09 22:35:21 GET /api/user/me status=401 duration=247.208µs
+2026/12/09 22:35:22 POST /api/user/login status=200 duration=590.456708ms
+2026/12/09 22:35:22 GET /api/user/me status=200 duration=329.125µs
+--- PASS: TestM1SessionLifecycleAndCredentialStorage (11.53s)
+=== RUN   TestPostgresAccrualOnceAndPersistence
+--- PASS: TestPostgresAccrualOnceAndPersistence (0.13s)
+=== RUN   TestPostgresConcurrentDebits
+--- PASS: TestPostgresConcurrentDebits (0.07s)
+=== RUN   TestPostgresDebitIdempotenceAndRollback
+--- PASS: TestPostgresDebitIdempotenceAndRollback (0.08s)
+=== RUN   TestPostgresClaimsAndRecovery
+--- PASS: TestPostgresClaimsAndRecovery (0.04s)
+=== RUN   TestHTTPScenariosWithPostgres
+2026/12/09 22:35:23 GET /api/user/balance status=401 duration=70.166µs
+2026/12/09 22:35:23 POST /api/user/register status=400 duration=54.625µs
+2026/12/09 22:35:24 POST /api/user/register status=200 duration=616.037417ms
+2026/12/09 22:35:24 POST /api/user/login status=200 duration=590.540667ms
+2026/12/09 22:35:25 POST /api/user/login status=200 duration=592.055709ms
+2026/12/09 22:35:25 GET /api/admin/users status=403 duration=852.5µs
+2026/12/09 22:35:25 POST /api/stats/export status=403 duration=275.875µs
+2026/12/09 22:35:25 POST /api/user/balance/withdraw status=403 duration=260.584µs
+2026/12/09 22:35:25 GET /api/admin/users status=200 duration=615.417µs
+2026/12/09 22:35:25 POST /api/user/register status=200 duration=598.887251ms
+2026/12/09 22:35:25 POST /api/user/orders status=403 duration=2.930458ms
+2026/12/09 22:35:25 POST /api/user/orders status=503 duration=583.5µs
+2026/12/09 22:35:25 GET /api/user/orders status=204 duration=562.625µs
+2026/12/09 22:35:25 POST /api/user/orders status=202 duration=1.442875ms
+2026/12/09 22:35:25 POST /api/user/orders status=200 duration=363.166µs
+2026/12/09 22:35:25 GET /api/user/orders status=204 duration=326.792µs
+2026/12/09 22:35:25 POST /api/user/orders status=409 duration=315.041µs
+2026/12/09 22:35:25 POST /api/user/balance/withdraw status=200 duration=3.017458ms
+2026/12/09 22:35:25 POST /api/user/balance/withdraw status=200 duration=371.75µs
+2026/12/09 22:35:25 POST /api/user/balance/withdraw status=409 duration=362.125µs
+2026/12/09 22:35:25 GET /api/user/balance status=200 duration=326.083µs
+2026/12/09 22:35:25 PATCH /api/admin/users/2/block status=204 duration=737.25µs
+2026/12/09 22:35:25 GET /api/user/balance status=401 duration=170.583µs
+2026/12/09 22:35:26 POST /api/user/login status=403 duration=595.949ms
+2026/12/09 22:35:26 PATCH /api/admin/users/2/block status=204 duration=1.094375ms
+2026/12/09 22:35:26 GET /api/user/balance status=401 duration=230.708µs
+2026/12/09 22:35:27 POST /api/user/login status=200 duration=592.485542ms
+2026/12/09 22:35:27 GET /api/user/withdrawals status=200 duration=607.458µs
+2026/12/09 22:35:27 GET /api/admin/orders status=200 duration=589.708µs
+2026/12/09 22:35:27 GET /api/admin/stats/export status=200 duration=889.084µs
+--- PASS: TestHTTPScenariosWithPostgres (4.30s)
+PASS
+ok  	loyaltyledger/internal/store	33.169s
+=== RUN   TestValidateLuhn
+--- PASS: TestValidateLuhn (0.00s)
+PASS
+ok  	loyaltyledger/internal/utils	1.010s
+Exit code: 0

@@ -27,6 +27,9 @@ func testStore(t *testing.T) (*Store, string) {
 	t.Helper()
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	if dsn == "" {
+		if os.Getenv("REQUIRE_POSTGRES_TESTS") == "1" {
+			t.Fatal("TEST_DATABASE_URL is required for the full test suite")
+		}
 		t.Skip("TEST_DATABASE_URL is unset; PostgreSQL integration test skipped")
 	}
 	parsed, err := url.Parse(dsn)

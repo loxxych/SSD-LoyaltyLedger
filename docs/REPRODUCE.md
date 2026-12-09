@@ -1,49 +1,126 @@
-# Воспроизведение сборки и проверок
+# Воспроизведение проверок
 
-Заполните по фактическим запускам кандидата. Укажите условия, команды и ожидаемые признаки; не объявляйте запуск успешным до его выполнения.
+Из корня Git-репозитория; нужны Go **1.26.0**, Python 3, Git, C-компилятор для `-race`, Docker. Для сопоставления с сохраненным CI используйте проверенный снимок `e6aa7598af15985cf6389414356879bf1684b7d9`. Фактические результаты, включая версию исходного прогона, доступны в [VERIFICATION.md](VERIFICATION.md).
 
-## Кандидат и среда
+## Автоматические проверки
 
-- Версия кода кандидата: `71f15583f5ee1c5b25bbc24650782c1ee43abdd7`. Тесты E-06 запущены на отдельной копии файлов из этого коммита.
-- Образ кандидата: `loyaltyledger:ek3-71f1558` (Linux arm64), ID `sha256:a413fec02e19c32fc4f54743b84af15ff73266be45cdd9b8d09ea38874cb0473`. Запуск проверен с Docker 29.1.2, Compose v2.40.3 и PostgreSQL 17.11.
-- Среда тестов E-06: Go 1.26.12 (Linux arm64) в контейнере `tests`, PostgreSQL 17.11 в отдельном контейнере. Compose задает `TEST_DATABASE_URL`, а тесты создают временную схему и применяют миграции.
-- Тестовые данные: синтетические пользователи, заказы и суммы создаются самими тестами. HTTP сценарий использует тестовую заглушку Order Service.
-- [Вывод тестов Go в Compose](../evidence/compose-tests-71f1558.txt).
-
-## Локальный стенд
-
-Из корня репозитория:
+Отдельная тестовая БД PostgreSQL 17 использует порт **15432**, не занимая 5432:
 
 ```bash
-cp .env.example .env
-# Заполнить локальными значениями; .env не добавлять в Git
-
-docker compose --profile local up --build -d
-curl -i http://localhost:8080/readyz
-docker compose ps
+docker run --rm -d --name loyaltyledger-m1-postgres \
+  -e POSTGRES_USER=loyaltyledger -e POSTGRES_DB=loyaltyledger_test \
+  -e POSTGRES_PASSWORD=m1-local-test-db \
+  -p 127.0.0.1:15432:5432 postgres:17-alpine
+docker exec loyaltyledger-m1-postgres pg_isready -U loyaltyledger -d loyaltyledger_test
 ```
 
-Проверенные ожидаемые результаты и тестовые сценарии: **заполнить**. Базовая инструкция запуска есть в [`README.md`](../README.md).
+Дождитесь `accepting connections`, повторив последнюю команду. Пароль относится только к одноразовому стенду. Если 15432 занят, измените порт здесь и в URL:
+
+```bash
+export GOTOOLCHAIN=local CGO_ENABLED=1
+export TEST_DATABASE_URL='postgres://loyaltyledger:m1-local-test-db@127.0.0.1:15432/loyaltyledger_test?sslmode=disable'
+bash scripts/m1-checks.sh tests
+go tool cover -func=evidence/m1/tests/coverage.out
+```
+
+Скрипт выполняет `go mod download`, `go test -race -count=1 -timeout=15m -json -coverprofile=evidence/m1/tests/coverage.out ./...`, `go vet ./...`, `go build ./...`.
+
+Ожидаются `tests: PASS`, код 0, 176 успешных событий без пропусков; покрытие — 55,9%. Тесты создают отдельные схемы БД. Отсутствие PostgreSQL/обязательного теста не считается успехом. Только цепочка M1:
+
+```bash
+REQUIRE_POSTGRES_TESTS=1 go test -race -count=1 -v ./internal/store -run '^TestM1'
+docker stop loyaltyledger-m1-postgres
+```
+
+Ожидаются 5 тестов и 112 подтестов. Внешний Order Service не требуется.
+
+SAST и поиск секретов:
+
+```bash
+go install github.com/securego/gosec/v2/cmd/gosec@v2.22.11
+go install github.com/zricethezav/gitleaks/v8@v8.24.3
+export PATH="$(go env GOPATH)/bin:$PATH"
+git fetch --all --tags
+bash scripts/m1-checks.sh sast
+bash scripts/m1-checks.sh secrets
+```
+
+Для shallow clone предварительно нужен `git fetch --unshallow`. Ожидаются `sast: PASS`, `secrets: PASS`, код 0. `FAIL` означает находку/провал; `BLOCKED` — недостоверно завершённую проверку. Оба блокируют CI.
+
+Gosec проверяет production Go-пакеты; обоснованное исключение G304 для операторского `CONFIG_FILE` видно через `-track-suppressions`. Gitleaks проверяет рабочие файлы и историю всех загруженных refs, скрывая значения через `--redact=100`. В [.gitleaksignore](../.gitleaksignore) находятся **15 точных fingerprints** проверенных контрольных сумм файлов из CI-1; глобального отключения правила нет. Исторические отчёты также сканируются; неизвестные форматы и недоступные refs не покрыты.
+
+Отчёты находятся в `evidence/m1/{tests,sast,secrets}`: `metadata.json` содержит команды, версии и коды; `tests.json`, `test-summary.json`, `coverage.out`, `gosec.json`, `gitleaks-dir.json`, `gitleaks-history.json` — первичные результаты. GitHub Actions сохраняет artifacts; отсутствие отчёта не означает PASS.
+
+## Ручная цепочка T-04 → SR-04 → D-01
+
+Запустите сервис по [README](../README.md). Используйте существующего незаблокированного тестового пользователя и администратора. Сначала введите данные пользователя, затем администратора; токены сохраняются без вывода:
+
+```bash
+BASE='http://localhost:8080'
+get_token() {
+  python3 -c 'import getpass,json,sys; print("Логин:", file=sys.stderr); name=input(); print(json.dumps({"login":name,"password":getpass.getpass("Пароль: ")}))' |
+    curl -fsS "$BASE/api/user/login" -H 'Content-Type: application/json' --data-binary @- |
+    python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])'
+}
+USER_TOKEN=$(get_token)
+ADMIN_TOKEN=$(get_token)
+BEFORE=$(curl -fsS "$BASE/api/user/me" -H "Authorization: Bearer $USER_TOKEN")
+printf '%s\n' "$BEFORE"
+USER_ID=$(printf '%s' "$BEFORE" | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+curl -i "$BASE/api/user/me" -H "Authorization: Bearer $ADMIN_TOKEN"
+```
+
+Перед продолжением проверьте: оба входа успешны; профиль пользователя — `role: "user"`, `blocked: false`, администратора — `200`, `role: "admin"`.
+
+```bash
+curl -i "$BASE/api/admin/users"
+curl -i "$BASE/api/admin/users" -H 'Authorization: Bearer invalid'
+for path in /api/admin/users /api/admin/orders /api/admin/stats /api/admin/stats/export; do
+  curl -i "$BASE$path" -H "Authorization: Bearer $USER_TOKEN"
+done
+curl -i -X POST "$BASE/api/stats/export" -H "Authorization: Bearer $USER_TOKEN"
+curl -i -X PATCH "$BASE/api/admin/users/$USER_ID/block" \
+  -H "Authorization: Bearer $USER_TOKEN" -H 'Content-Type: application/json' -d '{"blocked":true}'
+AFTER=$(curl -fsS "$BASE/api/user/me" -H "Authorization: Bearer $USER_TOKEN")
+test "$BEFORE" = "$AFTER" && printf 'Профиль не изменился\n'
+```
+
+Первые два запроса → `401 UNAUTHORIZED`; следующие шесть → `403 FORBIDDEN`, без административных данных. Сравнение подтверждает неизменность профиля. Автотесты дополнительно сравнивают пять таблиц БД.
+
+```bash
+curl -i "$BASE/api/admin/users" -H "Authorization: Bearer $ADMIN_TOKEN"
+curl -i -X PATCH "$BASE/api/admin/users/$USER_ID/block" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" -H 'Content-Type: application/json' -d '{"blocked":true}'
+curl -i "$BASE/api/user/me" -H "Authorization: Bearer $USER_TOKEN"
+curl -i -X PATCH "$BASE/api/admin/users/$USER_ID/block" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" -H 'Content-Type: application/json' -d '{"blocked":false}'
+curl -i "$BASE/api/user/me" -H "Authorization: Bearer $USER_TOKEN"
+USER_TOKEN=$(get_token)
+curl -i "$BASE/api/user/me" -H "Authorization: Bearer $USER_TOKEN"
+unset USER_TOKEN ADMIN_TOKEN
+```
+
+Ожидаются **200, 204, 401, 204, 401**, затем новый вход тем же пользователем и профиль **200**. Блокировка отзывает сессии; разблокировка старые токены не восстанавливает. Сохраните дату, `git rev-parse HEAD`, метод/URL и статусы, без паролей и токенов.
 
 ## Сборка и проверка образа кандидата
 
 Из корня репозитория экспортируйте файлы выбранного коммита в отдельный каталог. Docker использует Dockerfile и файлы именно этой версии.
 
 ```bash
-revision=71f15583f5ee1c5b25bbc24650782c1ee43abdd7
+revision=e6aa7598af15985cf6389414356879bf1684b7d9
 source_dir=$(mktemp -d)
 git archive "$revision" | tar -xf - -C "$source_dir"
-docker build --label "org.opencontainers.image.revision=$revision" \
-  -t loyaltyledger:ek3-71f1558 "$source_dir"
-docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' loyaltyledger:ek3-71f1558
+docker build --platform linux/arm64 --label "org.opencontainers.image.revision=$revision" \
+  -t loyaltyledger:ek3-e6aa759 "$source_dir"
+docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' loyaltyledger:ek3-e6aa759
 ```
 
-Для прогона на ранее проверенной сборке загрузите сохраненный архив командой `docker load -i artifacts/loyaltyledger-ek3-71f1558.tar.gz` и сверьте ID образа с указанным выше. Контрольная сумма архива SHA-256: `e192cc25a2c81c28c72aad53e37da717c703714784c4e1c8347a3b0094e20cc4`. Архив хранится в репозитории в каталоге `artifacts/`. Новая сборка из того же коммита может иметь другой ID.
+Для прогона на ранее проверенной сборке загрузите сохраненный архив командой `docker load -i artifacts/loyaltyledger-ek3-e6aa759.tar.gz` и сверьте ID образа с указанным выше. Контрольная сумма архива SHA-256: `8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2`. Архив хранится в репозитории в каталоге `artifacts/`. Проверенный ID образа: `sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238`. Новая сборка из того же коммита может иметь другой ID. Архив и отчеты предыдущего снимка `71f1558` доступны в истории ветки, в коммите `a420f71`.
 
 Для стенда используйте отдельный Compose-проект с новой тестовой базой. Конфигурация берет один готовый образ для API и заглушки. Для запуска ниже нужны Python 3 и учебные параметры из `.env.example`.
 
 ```bash
-export EK3_IMAGE=loyaltyledger:ek3-71f1558
+export EK3_IMAGE=loyaltyledger:ek3-e6aa759
 project_name="loyaltyledger-ek3-$(date +%s)"
 ek3_compose() {
   docker compose --env-file "$PWD/.env.example" -p "$project_name" \
@@ -51,25 +128,41 @@ ek3_compose() {
 }
 ek3_compose --profile local up -d --no-build --wait postgres app orderstub
 python3 scripts/ek3_bonus_check.py "http://$(ek3_compose port app 8080)"
-ek3_compose --profile test run --rm tests
+ek3_compose --profile test run --rm -e REQUIRE_POSTGRES_TESTS=1 tests
 ek3_compose --profile local --profile test down --volumes
 ```
 
-Проверка API завершается строкой `PASS`. После начисления ожидается 50.00 баллов, а после списания и повтора остаются 30.00 баллов и одна запись истории. Контейнер `tests` отдельно запускает проверки исходников с PostgreSQL. Последняя команда удаляет контейнеры и временные тома выбранного тестового проекта. [Вывод сборки](../evidence/image-build-71f1558.txt), [вывод проверки API](../evidence/bonus-image-71f1558.txt).
+Проверка API завершается строкой `PASS`. После начисления ожидается 50.00 баллов, а после списания и повтора остаются 30.00 баллов и одна запись истории. Контейнер `tests` отдельно запускает проверки исходников с PostgreSQL. Последняя команда удаляет контейнеры и временные тома выбранного тестового проекта. [Вывод сборки](../evidence/image-build-e6aa759.txt), [вывод тестов в Compose](../evidence/compose-tests-e6aa759.txt), [вывод проверки API](../evidence/bonus-image-e6aa759.txt).
 
-## Тесты и сканеры
+## Ручная цепочка бонусных операций
 
-Интеграционные тесты требуют PostgreSQL и `TEST_DATABASE_URL`; проверьте, что они выполнялись, а не были пропущены.
+Используйте свежий стенд из раздела выше. Для ручного показа выполните шаги до `up --wait` включительно, затем пройдите сценарий ниже. Нужна чистая база, чтобы первый обычный пользователь получил тестовые заказы из заглушки. После ручного показа остановите стенд командой `ek3_compose --profile local --profile test down --volumes`. Для запуска Python-проверки создайте новый чистый стенд.
 
 ```bash
-go test -race ./...
-go vet ./...
-go build ./...
+BASE="http://$(ek3_compose port app 8080)"
+TOKEN=$(curl -fsS "$BASE/api/user/register" \
+  -H 'Content-Type: application/json' \
+  -d '{"login":"ek3-demo","password":"ek3-demo-password"}' |
+  python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
+curl -i "$BASE/api/user/orders" -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: text/plain' --data '79927398713'
+curl -i "$BASE/api/user/balance" -H "Authorization: Bearer $TOKEN"
 ```
 
-Команда `ek3_compose --profile test run --rm tests` завершилась с кодом 0. Она выполнила `go test -race -count=1 -v ./...`, `go vet ./...` и `go build ./...`. Интеграционные тесты PostgreSQL прошли без пропусков. [Вывод Compose](../evidence/compose-tests-71f1558.txt). Команды, области и версии сканеров, отчеты и ограничения: [`VERIFICATION.md`](VERIFICATION.md). DAST запускать только на изолированном тестовом стенде.
+Первый запрос на загрузку дает 202. После фоновой обработки запрос баланса показывает 50.00. Повторите запрос на загрузку того же номера. Ожидается 200, баланс остается 50.00.
 
-## Ограничения
+```bash
+withdraw() {
+  curl -i "$BASE/api/user/balance/withdraw" -H "Authorization: Bearer $TOKEN" \
+    -H 'Content-Type: application/json' \
+    --data "{\"order\":\"12345678903\",\"sum\":$1}"
+}
+withdraw 20
+withdraw 20
+withdraw 21
+curl -i "$BASE/api/user/balance" -H "Authorization: Bearer $TOKEN"
+curl -i "$BASE/api/user/withdrawals" -H "Authorization: Bearer $TOKEN"
+unset TOKEN
+```
 
-- Непокрытые сценарии/классы проверок: **не заполнено**.
-- Внешние условия, без которых воспроизведение не работает: **не заполнено**.
+Ожидаются 200, 200 и 409. В балансе 30.00, в истории одна запись на 20.00. Фактический HTTP прогон этого сценария зафиксирован [автоматической проверкой](../evidence/bonus-image-e6aa759.txt).

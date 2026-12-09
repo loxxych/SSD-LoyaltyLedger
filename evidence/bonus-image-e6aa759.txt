@@ -1,7 +1,7 @@
-Source: 71f15583f5ee1c5b25bbc24650782c1ee43abdd7
+Source: e6aa7598af15985cf6389414356879bf1684b7d9
 Docker 29.1.2
 Docker Compose version v2.40.3-desktop.1
-Image: sha256:a413fec02e19c32fc4f54743b84af15ff73266be45cdd9b8d09ea38874cb0473 linux/arm64
+Image: sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238 linux/arm64
 app and orderstub both use this image ID
 postgres (PostgreSQL) 17.11
 GET /readyz: HTTP 200

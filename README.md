@@ -195,3 +195,17 @@ go build ./...
 ```
 
 Для интеграционных тестов задайте `TEST_DATABASE_URL` с адресом PostgreSQL. Тесты создают временные схемы; пользователь БД должен иметь право `CREATE SCHEMA`. Без этой переменной интеграционные тесты пропускаются.
+
+Полная проверка для CI запрещает пропуск интеграционных тестов:
+
+```bash
+bash scripts/m1-checks.sh tests
+```
+
+Требуются Go 1.26.0, Python 3, Git и `TEST_DATABASE_URL`. Результаты сохраняются в `evidence/m1/tests/`. Проверки SAST и секретов, версии инструментов и ручной сценарий доступа описаны в [инструкции воспроизведения](docs/REPRODUCE.md). Фактические результаты — в [VERIFICATION.md](docs/VERIFICATION.md).
+
+## Материалы ЕК3
+
+- [Индекс свидетельств](docs/EVIDENCE_INDEX.md), [свойства безопасности](docs/SECURITY_EVIDENCE.md) и [цепочки исправления](docs/DEFECT_EVIDENCE_CHAIN.md).
+- [Автоматизированные проверки](docs/VERIFICATION.md), [реестр находок](docs/FINDINGS_REGISTER.md) и [решение о выпуске](docs/RELEASE_DECISION.md).
+- [Воспроизведение](docs/REPRODUCE.md), [вклад участников](docs/CONTRIBUTIONS.md) и [использование ИИ](docs/AI_USAGE.md).

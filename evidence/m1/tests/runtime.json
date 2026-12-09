@@ -1,0 +1,8 @@
+{
+  "database": "PostgreSQL",
+  "server_version": "17.12 (Debian 17.12-0+deb13u1)",
+  "environment": "Local Linux processes: fresh PostgreSQL cluster and Go test runner in the same execution shell. PostgreSQL was not run from a Docker image.",
+  "postgresql_docker_image": null,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "database_isolation": "Disposable cluster; each PostgreSQL integration test creates and drops its own schema."
+}
