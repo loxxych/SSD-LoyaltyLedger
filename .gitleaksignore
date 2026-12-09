@@ -1,0 +1,17 @@
+# Verified SHA-256 file checksums in committed source manifests; these are not credentials.
+# Suppress only the 15 reviewed fingerprints from CI run 48400851061.
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:56
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:57
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:72
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:28
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:29
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:44
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/sast/source-sha256.json:generic-api-key:34
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/sast/source-sha256.json:generic-api-key:35
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/sast/source-sha256.json:generic-api-key:50
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/secrets/source-sha256.json:generic-api-key:34
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/secrets/source-sha256.json:generic-api-key:35
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/secrets/source-sha256.json:generic-api-key:50
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/tests/source-sha256.json:generic-api-key:34
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/tests/source-sha256.json:generic-api-key:35
+52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/tests/source-sha256.json:generic-api-key:50

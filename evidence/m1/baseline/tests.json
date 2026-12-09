@@ -1,0 +1,321 @@
+{"Time":"2026-12-09T19:24:25.035323556+03:00","Action":"start","Package":"loyaltyledger/cmd/orderstub"}
+{"Time":"2026-12-09T19:24:25.097984837+03:00","Action":"start","Package":"loyaltyledger/cmd/server"}
+{"Time":"2026-12-09T19:24:25.727088243+03:00","Action":"start","Package":"loyaltyledger/internal/auth"}
+{"Time":"2026-12-09T19:24:25.793127167+03:00","Action":"run","Package":"loyaltyledger/internal/auth","Test":"TestTokens"}
+{"Time":"2026-12-09T19:24:25.793232706+03:00","Action":"output","Package":"loyaltyledger/internal/auth","Test":"TestTokens","Output":"=== RUN   TestTokens\n"}
+{"Time":"2026-12-09T19:24:25.793251986+03:00","Action":"output","Package":"loyaltyledger/internal/auth","Test":"TestTokens","Output":"--- PASS: TestTokens (0.00s)\n"}
+{"Time":"2026-12-09T19:24:25.793256734+03:00","Action":"pass","Package":"loyaltyledger/internal/auth","Test":"TestTokens","Elapsed":0}
+{"Time":"2026-12-09T19:24:25.793262453+03:00","Action":"output","Package":"loyaltyledger/internal/auth","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:25.793494743+03:00","Action":"output","Package":"loyaltyledger/internal/auth","Output":"coverage: 85.0% of statements\n"}
+{"Time":"2026-12-09T19:24:25.801503757+03:00","Action":"start","Package":"loyaltyledger/internal/config"}
+{"Time":"2026-12-09T19:24:25.822199259+03:00","Action":"run","Package":"loyaltyledger/internal/config","Test":"TestLoadConfiguration"}
+{"Time":"2026-12-09T19:24:25.822236669+03:00","Action":"output","Package":"loyaltyledger/internal/config","Test":"TestLoadConfiguration","Output":"=== RUN   TestLoadConfiguration\n"}
+{"Time":"2026-12-09T19:24:25.823865228+03:00","Action":"start","Package":"loyaltyledger/internal/domain"}
+{"Time":"2026-12-09T19:24:25.824389508+03:00","Action":"output","Package":"loyaltyledger/internal/config","Test":"TestLoadConfiguration","Output":"--- PASS: TestLoadConfiguration (0.00s)\n"}
+{"Time":"2026-12-09T19:24:25.824402228+03:00","Action":"pass","Package":"loyaltyledger/internal/config","Test":"TestLoadConfiguration","Elapsed":0}
+{"Time":"2026-12-09T19:24:25.824490148+03:00","Action":"output","Package":"loyaltyledger/internal/config","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:25.826271426+03:00","Action":"output","Package":"loyaltyledger/internal/config","Output":"coverage: 67.5% of statements\n"}
+{"Time":"2026-12-09T19:24:25.839689611+03:00","Action":"run","Package":"loyaltyledger/internal/domain","Test":"TestMoneyExactDecimals"}
+{"Time":"2026-12-09T19:24:25.839775979+03:00","Action":"output","Package":"loyaltyledger/internal/domain","Test":"TestMoneyExactDecimals","Output":"=== RUN   TestMoneyExactDecimals\n"}
+{"Time":"2026-12-09T19:24:25.839847753+03:00","Action":"output","Package":"loyaltyledger/internal/domain","Test":"TestMoneyExactDecimals","Output":"--- PASS: TestMoneyExactDecimals (0.00s)\n"}
+{"Time":"2026-12-09T19:24:25.839854363+03:00","Action":"pass","Package":"loyaltyledger/internal/domain","Test":"TestMoneyExactDecimals","Elapsed":0}
+{"Time":"2026-12-09T19:24:25.839861054+03:00","Action":"output","Package":"loyaltyledger/internal/domain","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:25.83986462+03:00","Action":"output","Package":"loyaltyledger/internal/domain","Output":"coverage: 81.5% of statements\n"}
+{"Time":"2026-12-09T19:24:26.155780466+03:00","Action":"start","Package":"loyaltyledger/internal/handler"}
+{"Time":"2026-12-09T19:24:26.166480682+03:00","Action":"run","Package":"loyaltyledger/internal/handler","Test":"TestRegisterStrictInput"}
+{"Time":"2026-12-09T19:24:26.166526495+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestRegisterStrictInput","Output":"=== RUN   TestRegisterStrictInput\n"}
+{"Time":"2026-12-09T19:24:26.167318496+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestRegisterStrictInput","Output":"--- PASS: TestRegisterStrictInput (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.16738389+03:00","Action":"pass","Package":"loyaltyledger/internal/handler","Test":"TestRegisterStrictInput","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.167394808+03:00","Action":"run","Package":"loyaltyledger/internal/handler","Test":"TestOrderErrorCodes"}
+{"Time":"2026-12-09T19:24:26.16740847+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestOrderErrorCodes","Output":"=== RUN   TestOrderErrorCodes\n"}
+{"Time":"2026-12-09T19:24:26.168171535+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestOrderErrorCodes","Output":"2026/12/09 19:24:26 request failed: private DB error\n"}
+{"Time":"2026-12-09T19:24:26.168251813+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestOrderErrorCodes","Output":"--- PASS: TestOrderErrorCodes (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.168284635+03:00","Action":"pass","Package":"loyaltyledger/internal/handler","Test":"TestOrderErrorCodes","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.168338832+03:00","Action":"run","Package":"loyaltyledger/internal/handler","Test":"TestEmptyOrdersHaveNoBody"}
+{"Time":"2026-12-09T19:24:26.168342828+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestEmptyOrdersHaveNoBody","Output":"=== RUN   TestEmptyOrdersHaveNoBody\n"}
+{"Time":"2026-12-09T19:24:26.168512198+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestEmptyOrdersHaveNoBody","Output":"--- PASS: TestEmptyOrdersHaveNoBody (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.16851987+03:00","Action":"pass","Package":"loyaltyledger/internal/handler","Test":"TestEmptyOrdersHaveNoBody","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.168552172+03:00","Action":"run","Package":"loyaltyledger/internal/handler","Test":"TestExportDownloadsCSV"}
+{"Time":"2026-12-09T19:24:26.168556278+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestExportDownloadsCSV","Output":"=== RUN   TestExportDownloadsCSV\n"}
+{"Time":"2026-12-09T19:24:26.169607132+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Test":"TestExportDownloadsCSV","Output":"--- PASS: TestExportDownloadsCSV (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.169621124+03:00","Action":"pass","Package":"loyaltyledger/internal/handler","Test":"TestExportDownloadsCSV","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.169624149+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:26.170605302+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Output":"coverage: 43.8% of statements\n"}
+{"Time":"2026-12-09T19:24:26.174783157+03:00","Action":"start","Package":"loyaltyledger/internal/middleware"}
+{"Time":"2026-12-09T19:24:26.186501359+03:00","Action":"run","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary"}
+{"Time":"2026-12-09T19:24:26.186546411+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary","Output":"=== RUN   TestRoleBoundary\n"}
+{"Time":"2026-12-09T19:24:26.186577741+03:00","Action":"run","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/anonymous"}
+{"Time":"2026-12-09T19:24:26.186580465+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/anonymous","Output":"=== RUN   TestRoleBoundary/anonymous\n"}
+{"Time":"2026-12-09T19:24:26.186587476+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/anonymous","Output":"--- PASS: TestRoleBoundary/anonymous (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.18659014+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/anonymous","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.186595028+03:00","Action":"run","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/user_denied"}
+{"Time":"2026-12-09T19:24:26.186597382+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/user_denied","Output":"=== RUN   TestRoleBoundary/user_denied\n"}
+{"Time":"2026-12-09T19:24:26.186600587+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/user_denied","Output":"--- PASS: TestRoleBoundary/user_denied (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.186603822+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/user_denied","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.186619127+03:00","Action":"run","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/admin_allowed"}
+{"Time":"2026-12-09T19:24:26.186621661+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/admin_allowed","Output":"=== RUN   TestRoleBoundary/admin_allowed\n"}
+{"Time":"2026-12-09T19:24:26.186632788+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/admin_allowed","Output":"--- PASS: TestRoleBoundary/admin_allowed (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.186637005+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/admin_allowed","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.18663978+03:00","Action":"run","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/raw_token_compatibility"}
+{"Time":"2026-12-09T19:24:26.186641733+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/raw_token_compatibility","Output":"=== RUN   TestRoleBoundary/raw_token_compatibility\n"}
+{"Time":"2026-12-09T19:24:26.186645579+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/raw_token_compatibility","Output":"--- PASS: TestRoleBoundary/raw_token_compatibility (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.186648964+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/raw_token_compatibility","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.186652259+03:00","Action":"run","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/blocked"}
+{"Time":"2026-12-09T19:24:26.186654052+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/blocked","Output":"=== RUN   TestRoleBoundary/blocked\n"}
+{"Time":"2026-12-09T19:24:26.186724414+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/blocked","Output":"--- PASS: TestRoleBoundary/blocked (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.186728721+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/blocked","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.186731826+03:00","Action":"run","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/invalid"}
+{"Time":"2026-12-09T19:24:26.186733769+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/invalid","Output":"=== RUN   TestRoleBoundary/invalid\n"}
+{"Time":"2026-12-09T19:24:26.186934399+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/invalid","Output":"--- PASS: TestRoleBoundary/invalid (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.186940729+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/invalid","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.186943804+03:00","Action":"run","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/malformed_header"}
+{"Time":"2026-12-09T19:24:26.186945677+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/malformed_header","Output":"=== RUN   TestRoleBoundary/malformed_header\n"}
+{"Time":"2026-12-09T19:24:26.187048661+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/malformed_header","Output":"--- PASS: TestRoleBoundary/malformed_header (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.187165176+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary/malformed_header","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.187193642+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary","Output":"--- PASS: TestRoleBoundary (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.187246296+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Test":"TestRoleBoundary","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.187253247+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:26.189151401+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Output":"coverage: 48.1% of statements\n"}
+{"Time":"2026-12-09T19:24:26.313475322+03:00","Action":"output","Package":"loyaltyledger/cmd/orderstub","Output":"\tloyaltyledger/cmd/orderstub\t\tcoverage: 0.0% of statements\n"}
+{"Time":"2026-12-09T19:24:26.319350682+03:00","Action":"output","Package":"loyaltyledger/cmd/server","Output":"\tloyaltyledger/cmd/server\t\tcoverage: 0.0% of statements\n"}
+{"Time":"2026-12-09T19:24:26.326794144+03:00","Action":"start","Package":"loyaltyledger/internal/orders"}
+{"Time":"2026-12-09T19:24:26.338717994+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract"}
+{"Time":"2026-12-09T19:24:26.338767593+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract","Output":"=== RUN   TestClientContract\n"}
+{"Time":"2026-12-09T19:24:26.338793284+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/success"}
+{"Time":"2026-12-09T19:24:26.338795047+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/success","Output":"=== RUN   TestClientContract/success\n"}
+{"Time":"2026-12-09T19:24:26.342159306+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/success","Output":"--- PASS: TestClientContract/success (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.342277294+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/success","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.342281761+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/missing"}
+{"Time":"2026-12-09T19:24:26.342283894+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/missing","Output":"=== RUN   TestClientContract/missing\n"}
+{"Time":"2026-12-09T19:24:26.343763041+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/missing","Output":"--- PASS: TestClientContract/missing (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.343774789+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/missing","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.343777684+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/rate_limit"}
+{"Time":"2026-12-09T19:24:26.343779527+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/rate_limit","Output":"=== RUN   TestClientContract/rate_limit\n"}
+{"Time":"2026-12-09T19:24:26.345237149+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/rate_limit","Output":"--- PASS: TestClientContract/rate_limit (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.345249418+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/rate_limit","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.345253465+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/outage"}
+{"Time":"2026-12-09T19:24:26.34525674+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/outage","Output":"=== RUN   TestClientContract/outage\n"}
+{"Time":"2026-12-09T19:24:26.345904382+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/outage","Output":"--- PASS: TestClientContract/outage (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.345950826+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/outage","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.346576352+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/auth_error"}
+{"Time":"2026-12-09T19:24:26.346583784+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/auth_error","Output":"=== RUN   TestClientContract/auth_error\n"}
+{"Time":"2026-12-09T19:24:26.347742239+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/auth_error","Output":"--- PASS: TestClientContract/auth_error (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.347757223+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/auth_error","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.34776167+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/wrong_number"}
+{"Time":"2026-12-09T19:24:26.347764304+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/wrong_number","Output":"=== RUN   TestClientContract/wrong_number\n"}
+{"Time":"2026-12-09T19:24:26.348710041+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/wrong_number","Output":"--- PASS: TestClientContract/wrong_number (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.348721319+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/wrong_number","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.348727669+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/missing_amount"}
+{"Time":"2026-12-09T19:24:26.348730494+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/missing_amount","Output":"=== RUN   TestClientContract/missing_amount\n"}
+{"Time":"2026-12-09T19:24:26.349540594+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/missing_amount","Output":"--- PASS: TestClientContract/missing_amount (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.349550039+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/missing_amount","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.349565364+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/bad_state"}
+{"Time":"2026-12-09T19:24:26.349567938+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/bad_state","Output":"=== RUN   TestClientContract/bad_state\n"}
+{"Time":"2026-12-09T19:24:26.350865785+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/bad_state","Output":"--- PASS: TestClientContract/bad_state (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.350876863+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/bad_state","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.350880989+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/negative_amount"}
+{"Time":"2026-12-09T19:24:26.3508877+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/negative_amount","Output":"=== RUN   TestClientContract/negative_amount\n"}
+{"Time":"2026-12-09T19:24:26.351883847+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/negative_amount","Output":"--- PASS: TestClientContract/negative_amount (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.351896287+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/negative_amount","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.351916599+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/bad_JSON"}
+{"Time":"2026-12-09T19:24:26.351918682+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/bad_JSON","Output":"=== RUN   TestClientContract/bad_JSON\n"}
+{"Time":"2026-12-09T19:24:26.352654675+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/bad_JSON","Output":"--- PASS: TestClientContract/bad_JSON (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.352666293+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract/bad_JSON","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.352703382+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientContract","Output":"--- PASS: TestClientContract (0.01s)\n"}
+{"Time":"2026-12-09T19:24:26.352731657+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientContract","Elapsed":0.01}
+{"Time":"2026-12-09T19:24:26.352759211+03:00","Action":"run","Package":"loyaltyledger/internal/orders","Test":"TestClientTimeout"}
+{"Time":"2026-12-09T19:24:26.352760874+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientTimeout","Output":"=== RUN   TestClientTimeout\n"}
+{"Time":"2026-12-09T19:24:26.374310107+03:00","Action":"pass","Package":"loyaltyledger/cmd/server","Elapsed":1.276}
+{"Time":"2026-12-09T19:24:26.37436866+03:00","Action":"start","Package":"loyaltyledger/internal/router"}
+{"Time":"2026-12-09T19:24:26.37570864+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Test":"TestClientTimeout","Output":"--- PASS: TestClientTimeout (0.02s)\n"}
+{"Time":"2026-12-09T19:24:26.375727961+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Test":"TestClientTimeout","Elapsed":0.02}
+{"Time":"2026-12-09T19:24:26.37573408+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:26.377052+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Output":"coverage: 87.1% of statements\n"}
+{"Time":"2026-12-09T19:24:26.407051023+03:00","Action":"pass","Package":"loyaltyledger/cmd/orderstub","Elapsed":1.3719999999999999}
+{"Time":"2026-12-09T19:24:26.40714348+03:00","Action":"start","Package":"loyaltyledger/internal/service"}
+{"Time":"2026-12-09T19:24:26.417257537+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary"}
+{"Time":"2026-12-09T19:24:26.417289167+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary","Output":"=== RUN   TestCreateOrderTrustBoundary\n"}
+{"Time":"2026-12-09T19:24:26.417315459+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/valid"}
+{"Time":"2026-12-09T19:24:26.417318313+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/valid","Output":"=== RUN   TestCreateOrderTrustBoundary/valid\n"}
+{"Time":"2026-12-09T19:24:26.417323682+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/valid","Output":"--- PASS: TestCreateOrderTrustBoundary/valid (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.417325665+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/valid","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.417331044+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/wrong_owner"}
+{"Time":"2026-12-09T19:24:26.417332716+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/wrong_owner","Output":"=== RUN   TestCreateOrderTrustBoundary/wrong_owner\n"}
+{"Time":"2026-12-09T19:24:26.417374042+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/wrong_owner","Output":"--- PASS: TestCreateOrderTrustBoundary/wrong_owner (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.417377548+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/wrong_owner","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.41739798+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/cancelled"}
+{"Time":"2026-12-09T19:24:26.417400464+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/cancelled","Output":"=== RUN   TestCreateOrderTrustBoundary/cancelled\n"}
+{"Time":"2026-12-09T19:24:26.417439056+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/cancelled","Output":"--- PASS: TestCreateOrderTrustBoundary/cancelled (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.417443914+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/cancelled","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.417455552+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/missing"}
+{"Time":"2026-12-09T19:24:26.417457325+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/missing","Output":"=== RUN   TestCreateOrderTrustBoundary/missing\n"}
+{"Time":"2026-12-09T19:24:26.417494314+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/missing","Output":"--- PASS: TestCreateOrderTrustBoundary/missing (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.417497068+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/missing","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.417516169+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/unavailable"}
+{"Time":"2026-12-09T19:24:26.417517841+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/unavailable","Output":"=== RUN   TestCreateOrderTrustBoundary/unavailable\n"}
+{"Time":"2026-12-09T19:24:26.417552046+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/unavailable","Output":"--- PASS: TestCreateOrderTrustBoundary/unavailable (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.41755445+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/unavailable","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.417598159+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/bad_number"}
+{"Time":"2026-12-09T19:24:26.417600102+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/bad_number","Output":"=== RUN   TestCreateOrderTrustBoundary/bad_number\n"}
+{"Time":"2026-12-09T19:24:26.418176861+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/bad_number","Output":"--- PASS: TestCreateOrderTrustBoundary/bad_number (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418188379+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary/bad_number","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418192656+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary","Output":"--- PASS: TestCreateOrderTrustBoundary (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418195901+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderTrustBoundary","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418198796+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderDuplicateWithoutRemote"}
+{"Time":"2026-12-09T19:24:26.41820101+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderDuplicateWithoutRemote","Output":"=== RUN   TestCreateOrderDuplicateWithoutRemote\n"}
+{"Time":"2026-12-09T19:24:26.418206288+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderDuplicateWithoutRemote","Output":"--- PASS: TestCreateOrderDuplicateWithoutRemote (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418209072+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCreateOrderDuplicateWithoutRemote","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418212378+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState"}
+{"Time":"2026-12-09T19:24:26.418214551+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState","Output":"=== RUN   TestWorkerUsesRealState\n"}
+{"Time":"2026-12-09T19:24:26.418217145+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/completed"}
+{"Time":"2026-12-09T19:24:26.418219178+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/completed","Output":"=== RUN   TestWorkerUsesRealState/completed\n"}
+{"Time":"2026-12-09T19:24:26.4182267+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/completed","Output":"--- PASS: TestWorkerUsesRealState/completed (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418230146+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/completed","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418233792+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/paid"}
+{"Time":"2026-12-09T19:24:26.418236606+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/paid","Output":"=== RUN   TestWorkerUsesRealState/paid\n"}
+{"Time":"2026-12-09T19:24:26.418240643+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/paid","Output":"--- PASS: TestWorkerUsesRealState/paid (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418243968+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/paid","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418246582+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/created"}
+{"Time":"2026-12-09T19:24:26.418249377+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/created","Output":"=== RUN   TestWorkerUsesRealState/created\n"}
+{"Time":"2026-12-09T19:24:26.418256548+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/created","Output":"--- PASS: TestWorkerUsesRealState/created (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418259393+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/created","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.41826388+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/cancelled"}
+{"Time":"2026-12-09T19:24:26.418266334+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/cancelled","Output":"=== RUN   TestWorkerUsesRealState/cancelled\n"}
+{"Time":"2026-12-09T19:24:26.418269589+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/cancelled","Output":"--- PASS: TestWorkerUsesRealState/cancelled (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418272363+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/cancelled","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418274667+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/owner_changed"}
+{"Time":"2026-12-09T19:24:26.41827673+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/owner_changed","Output":"=== RUN   TestWorkerUsesRealState/owner_changed\n"}
+{"Time":"2026-12-09T19:24:26.418279765+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/owner_changed","Output":"--- PASS: TestWorkerUsesRealState/owner_changed (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418282229+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/owner_changed","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418287097+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/missing"}
+{"Time":"2026-12-09T19:24:26.41828928+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/missing","Output":"=== RUN   TestWorkerUsesRealState/missing\n"}
+{"Time":"2026-12-09T19:24:26.41829569+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/missing","Output":"--- PASS: TestWorkerUsesRealState/missing (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418315442+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/missing","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418321572+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/timeout"}
+{"Time":"2026-12-09T19:24:26.418324767+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/timeout","Output":"=== RUN   TestWorkerUsesRealState/timeout\n"}
+{"Time":"2026-12-09T19:24:26.418557688+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/timeout","Output":"--- PASS: TestWorkerUsesRealState/timeout (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418564969+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/timeout","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418568124+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/bad_response"}
+{"Time":"2026-12-09T19:24:26.418570578+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/bad_response","Output":"=== RUN   TestWorkerUsesRealState/bad_response\n"}
+{"Time":"2026-12-09T19:24:26.418573703+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/bad_response","Output":"--- PASS: TestWorkerUsesRealState/bad_response (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418576448+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState/bad_response","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418579032+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState","Output":"--- PASS: TestWorkerUsesRealState (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418582197+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWorkerUsesRealState","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418584991+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation"}
+{"Time":"2026-12-09T19:24:26.418587665+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation","Output":"=== RUN   TestWithdrawalValidation\n"}
+{"Time":"2026-12-09T19:24:26.41859062+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/valid"}
+{"Time":"2026-12-09T19:24:26.418605183+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/valid","Output":"=== RUN   TestWithdrawalValidation/valid\n"}
+{"Time":"2026-12-09T19:24:26.418609671+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/valid","Output":"--- PASS: TestWithdrawalValidation/valid (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418612846+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/valid","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418618354+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/zero"}
+{"Time":"2026-12-09T19:24:26.418620758+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/zero","Output":"=== RUN   TestWithdrawalValidation/zero\n"}
+{"Time":"2026-12-09T19:24:26.418648512+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/zero","Output":"--- PASS: TestWithdrawalValidation/zero (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418676898+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/zero","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.41879744+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/negative"}
+{"Time":"2026-12-09T19:24:26.418801977+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/negative","Output":"=== RUN   TestWithdrawalValidation/negative\n"}
+{"Time":"2026-12-09T19:24:26.418807516+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/negative","Output":"--- PASS: TestWithdrawalValidation/negative (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418815058+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/negative","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418818243+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/over_order_amount"}
+{"Time":"2026-12-09T19:24:26.418820707+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/over_order_amount","Output":"=== RUN   TestWithdrawalValidation/over_order_amount\n"}
+{"Time":"2026-12-09T19:24:26.418824343+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/over_order_amount","Output":"--- PASS: TestWithdrawalValidation/over_order_amount (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.418876075+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/over_order_amount","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.418881153+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/foreign_order"}
+{"Time":"2026-12-09T19:24:26.418884378+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/foreign_order","Output":"=== RUN   TestWithdrawalValidation/foreign_order\n"}
+{"Time":"2026-12-09T19:24:26.418943192+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/foreign_order","Output":"--- PASS: TestWithdrawalValidation/foreign_order (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.419071827+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/foreign_order","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.419109136+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/already_paid"}
+{"Time":"2026-12-09T19:24:26.419113503+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/already_paid","Output":"=== RUN   TestWithdrawalValidation/already_paid\n"}
+{"Time":"2026-12-09T19:24:26.419118792+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/already_paid","Output":"--- PASS: TestWithdrawalValidation/already_paid (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.419122457+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation/already_paid","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.419127666+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation","Output":"--- PASS: TestWithdrawalValidation (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.419131031+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestWithdrawalValidation","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.419165256+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestCommittedWithdrawalRetry"}
+{"Time":"2026-12-09T19:24:26.419168431+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCommittedWithdrawalRetry","Output":"=== RUN   TestCommittedWithdrawalRetry\n"}
+{"Time":"2026-12-09T19:24:26.419250481+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestCommittedWithdrawalRetry","Output":"--- PASS: TestCommittedWithdrawalRetry (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.419264614+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestCommittedWithdrawalRetry","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.419267589+03:00","Action":"run","Package":"loyaltyledger/internal/service","Test":"TestRegistrationAndLogin"}
+{"Time":"2026-12-09T19:24:26.419270653+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestRegistrationAndLogin","Output":"=== RUN   TestRegistrationAndLogin\n"}
+{"Time":"2026-12-09T19:24:26.430202979+03:00","Action":"output","Package":"loyaltyledger/internal/router","Output":"\tloyaltyledger/internal/router\t\tcoverage: 0.0% of statements\n"}
+{"Time":"2026-12-09T19:24:26.473669956+03:00","Action":"pass","Package":"loyaltyledger/internal/router","Elapsed":0.099}
+{"Time":"2026-12-09T19:24:26.733367347+03:00","Action":"start","Package":"loyaltyledger/internal/store"}
+{"Time":"2026-12-09T19:24:26.745406675+03:00","Action":"run","Package":"loyaltyledger/internal/store","Test":"TestPostgresAccrualOnceAndPersistence"}
+{"Time":"2026-12-09T19:24:26.74543486+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestPostgresAccrualOnceAndPersistence","Output":"=== RUN   TestPostgresAccrualOnceAndPersistence\n"}
+{"Time":"2026-12-09T19:24:26.80119149+03:00","Action":"output","Package":"loyaltyledger/internal/auth","Output":"ok  \tloyaltyledger/internal/auth\t1.070s\tcoverage: 85.0% of statements\n"}
+{"Time":"2026-12-09T19:24:26.801219294+03:00","Action":"pass","Package":"loyaltyledger/internal/auth","Elapsed":1.074}
+{"Time":"2026-12-09T19:24:26.828167913+03:00","Action":"output","Package":"loyaltyledger/internal/config","Output":"ok  \tloyaltyledger/internal/config\t1.026s\tcoverage: 67.5% of statements\n"}
+{"Time":"2026-12-09T19:24:26.828204532+03:00","Action":"pass","Package":"loyaltyledger/internal/config","Elapsed":1.027}
+{"Time":"2026-12-09T19:24:26.833674445+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestPostgresAccrualOnceAndPersistence","Output":"--- PASS: TestPostgresAccrualOnceAndPersistence (0.09s)\n"}
+{"Time":"2026-12-09T19:24:26.833707858+03:00","Action":"pass","Package":"loyaltyledger/internal/store","Test":"TestPostgresAccrualOnceAndPersistence","Elapsed":0.09}
+{"Time":"2026-12-09T19:24:26.833714178+03:00","Action":"run","Package":"loyaltyledger/internal/store","Test":"TestPostgresConcurrentDebits"}
+{"Time":"2026-12-09T19:24:26.833717844+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestPostgresConcurrentDebits","Output":"=== RUN   TestPostgresConcurrentDebits\n"}
+{"Time":"2026-12-09T19:24:26.839007761+03:00","Action":"output","Package":"loyaltyledger/internal/domain","Output":"ok  \tloyaltyledger/internal/domain\t1.015s\tcoverage: 81.5% of statements\n"}
+{"Time":"2026-12-09T19:24:26.839030908+03:00","Action":"pass","Package":"loyaltyledger/internal/domain","Elapsed":1.015}
+{"Time":"2026-12-09T19:24:26.843178896+03:00","Action":"start","Package":"loyaltyledger/internal/utils"}
+{"Time":"2026-12-09T19:24:26.851705774+03:00","Action":"run","Package":"loyaltyledger/internal/utils","Test":"TestValidateLuhn"}
+{"Time":"2026-12-09T19:24:26.851724213+03:00","Action":"output","Package":"loyaltyledger/internal/utils","Test":"TestValidateLuhn","Output":"=== RUN   TestValidateLuhn\n"}
+{"Time":"2026-12-09T19:24:26.851895837+03:00","Action":"output","Package":"loyaltyledger/internal/utils","Test":"TestValidateLuhn","Output":"--- PASS: TestValidateLuhn (0.00s)\n"}
+{"Time":"2026-12-09T19:24:26.852001645+03:00","Action":"pass","Package":"loyaltyledger/internal/utils","Test":"TestValidateLuhn","Elapsed":0}
+{"Time":"2026-12-09T19:24:26.852027146+03:00","Action":"output","Package":"loyaltyledger/internal/utils","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:26.853050586+03:00","Action":"output","Package":"loyaltyledger/internal/utils","Output":"coverage: 84.2% of statements\n"}
+{"Time":"2026-12-09T19:24:26.885405672+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestPostgresConcurrentDebits","Output":"--- PASS: TestPostgresConcurrentDebits (0.05s)\n"}
+{"Time":"2026-12-09T19:24:26.885468432+03:00","Action":"pass","Package":"loyaltyledger/internal/store","Test":"TestPostgresConcurrentDebits","Elapsed":0.05}
+{"Time":"2026-12-09T19:24:26.885481393+03:00","Action":"run","Package":"loyaltyledger/internal/store","Test":"TestPostgresDebitIdempotenceAndRollback"}
+{"Time":"2026-12-09T19:24:26.885483456+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestPostgresDebitIdempotenceAndRollback","Output":"=== RUN   TestPostgresDebitIdempotenceAndRollback\n"}
+{"Time":"2026-12-09T19:24:26.92819761+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestPostgresDebitIdempotenceAndRollback","Output":"--- PASS: TestPostgresDebitIdempotenceAndRollback (0.04s)\n"}
+{"Time":"2026-12-09T19:24:26.92823518+03:00","Action":"pass","Package":"loyaltyledger/internal/store","Test":"TestPostgresDebitIdempotenceAndRollback","Elapsed":0.04}
+{"Time":"2026-12-09T19:24:26.928243233+03:00","Action":"run","Package":"loyaltyledger/internal/store","Test":"TestPostgresClaimsAndRecovery"}
+{"Time":"2026-12-09T19:24:26.928246017+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestPostgresClaimsAndRecovery","Output":"=== RUN   TestPostgresClaimsAndRecovery\n"}
+{"Time":"2026-12-09T19:24:26.973994739+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestPostgresClaimsAndRecovery","Output":"--- PASS: TestPostgresClaimsAndRecovery (0.05s)\n"}
+{"Time":"2026-12-09T19:24:26.974027411+03:00","Action":"pass","Package":"loyaltyledger/internal/store","Test":"TestPostgresClaimsAndRecovery","Elapsed":0.05}
+{"Time":"2026-12-09T19:24:26.974034282+03:00","Action":"run","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres"}
+{"Time":"2026-12-09T19:24:26.974075518+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"=== RUN   TestHTTPScenariosWithPostgres\n"}
+{"Time":"2026-12-09T19:24:27.177593913+03:00","Action":"output","Package":"loyaltyledger/internal/handler","Output":"ok  \tloyaltyledger/internal/handler\t1.022s\tcoverage: 43.8% of statements\n"}
+{"Time":"2026-12-09T19:24:27.17762366+03:00","Action":"pass","Package":"loyaltyledger/internal/handler","Elapsed":1.022}
+{"Time":"2026-12-09T19:24:27.191776199+03:00","Action":"output","Package":"loyaltyledger/internal/middleware","Output":"ok  \tloyaltyledger/internal/middleware\t1.017s\tcoverage: 48.1% of statements\n"}
+{"Time":"2026-12-09T19:24:27.191792155+03:00","Action":"pass","Package":"loyaltyledger/internal/middleware","Elapsed":1.017}
+{"Time":"2026-12-09T19:24:27.38065146+03:00","Action":"output","Package":"loyaltyledger/internal/orders","Output":"ok  \tloyaltyledger/internal/orders\t1.054s\tcoverage: 87.1% of statements\n"}
+{"Time":"2026-12-09T19:24:27.380683401+03:00","Action":"pass","Package":"loyaltyledger/internal/orders","Elapsed":1.054}
+{"Time":"2026-12-09T19:24:27.755660189+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:27 GET /api/user/balance status=401 duration=353.312µs\n"}
+{"Time":"2026-12-09T19:24:27.755878767+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:27 POST /api/user/register status=400 duration=203.775µs\n"}
+{"Time":"2026-12-09T19:24:27.855908583+03:00","Action":"output","Package":"loyaltyledger/internal/utils","Output":"ok  \tloyaltyledger/internal/utils\t1.012s\tcoverage: 84.2% of statements\n"}
+{"Time":"2026-12-09T19:24:27.85595045+03:00","Action":"pass","Package":"loyaltyledger/internal/utils","Elapsed":1.013}
+{"Time":"2026-12-09T19:24:28.584806026+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:28 POST /api/user/register status=200 duration=828.65885ms\n"}
+{"Time":"2026-12-09T19:24:29.437513798+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:29 POST /api/user/login status=200 duration=852.136683ms\n"}
+{"Time":"2026-12-09T19:24:30.340998557+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:30 POST /api/user/login status=200 duration=903.766452ms\n"}
+{"Time":"2026-12-09T19:24:30.343231223+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:30 GET /api/admin/users status=403 duration=1.998654ms\n"}
+{"Time":"2026-12-09T19:24:30.343738762+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:30 POST /api/stats/export status=403 duration=478.192µs\n"}
+{"Time":"2026-12-09T19:24:30.34415814+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:30 POST /api/user/balance/withdraw status=403 duration=400.068µs\n"}
+{"Time":"2026-12-09T19:24:30.345264632+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:30 GET /api/admin/users status=200 duration=1.053408ms\n"}
+{"Time":"2026-12-09T19:24:31.062139723+03:00","Action":"output","Package":"loyaltyledger/internal/service","Test":"TestRegistrationAndLogin","Output":"--- PASS: TestRegistrationAndLogin (4.64s)\n"}
+{"Time":"2026-12-09T19:24:31.063115472+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Test":"TestRegistrationAndLogin","Elapsed":4.64}
+{"Time":"2026-12-09T19:24:31.063121961+03:00","Action":"output","Package":"loyaltyledger/internal/service","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:31.073836818+03:00","Action":"output","Package":"loyaltyledger/internal/service","Output":"coverage: 57.9% of statements\n"}
+{"Time":"2026-12-09T19:24:31.237522689+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/register status=200 duration=891.790849ms\n"}
+{"Time":"2026-12-09T19:24:31.243334246+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/orders status=403 duration=5.565467ms\n"}
+{"Time":"2026-12-09T19:24:31.24467914+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/orders status=503 duration=1.271975ms\n"}
+{"Time":"2026-12-09T19:24:31.245923293+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 GET /api/user/orders status=204 duration=1.198083ms\n"}
+{"Time":"2026-12-09T19:24:31.24898418+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/orders status=202 duration=2.979795ms\n"}
+{"Time":"2026-12-09T19:24:31.249752006+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/orders status=200 duration=721.607µs\n"}
+{"Time":"2026-12-09T19:24:31.250447112+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 GET /api/user/orders status=204 duration=623.509µs\n"}
+{"Time":"2026-12-09T19:24:31.251151572+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/orders status=409 duration=643.108µs\n"}
+{"Time":"2026-12-09T19:24:31.315380422+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/balance/withdraw status=200 duration=6.444289ms\n"}
+{"Time":"2026-12-09T19:24:31.315965883+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/balance/withdraw status=200 duration=671.21µs\n"}
+{"Time":"2026-12-09T19:24:31.316505275+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 POST /api/user/balance/withdraw status=409 duration=496.448µs\n"}
+{"Time":"2026-12-09T19:24:31.317054041+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 GET /api/user/balance status=200 duration=509.777µs\n"}
+{"Time":"2026-12-09T19:24:31.318599041+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 PATCH /api/admin/users/2/block status=204 duration=1.460999ms\n"}
+{"Time":"2026-12-09T19:24:31.319043319+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:31 GET /api/user/balance status=401 duration=381.744µs\n"}
+{"Time":"2026-12-09T19:24:32.061819116+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:32 POST /api/user/login status=403 duration=742.0611ms\n"}
+{"Time":"2026-12-09T19:24:32.064286139+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:32 PATCH /api/admin/users/2/block status=204 duration=2.504675ms\n"}
+{"Time":"2026-12-09T19:24:32.064879382+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:32 GET /api/user/balance status=401 duration=459.752µs\n"}
+{"Time":"2026-12-09T19:24:32.078906053+03:00","Action":"output","Package":"loyaltyledger/internal/service","Output":"ok  \tloyaltyledger/internal/service\t5.671s\tcoverage: 57.9% of statements\n"}
+{"Time":"2026-12-09T19:24:32.078924951+03:00","Action":"pass","Package":"loyaltyledger/internal/service","Elapsed":5.672}
+{"Time":"2026-12-09T19:24:32.794105239+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:32 POST /api/user/login status=200 duration=729.037002ms\n"}
+{"Time":"2026-12-09T19:24:32.795359186+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:32 GET /api/user/withdrawals status=200 duration=1.213096ms\n"}
+{"Time":"2026-12-09T19:24:32.796170998+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:32 GET /api/admin/orders status=200 duration=785.352µs\n"}
+{"Time":"2026-12-09T19:24:32.797695622+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"2026/12/09 19:24:32 GET /api/admin/stats/export status=200 duration=1.449091ms\n"}
+{"Time":"2026-12-09T19:24:32.808161595+03:00","Action":"output","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Output":"--- PASS: TestHTTPScenariosWithPostgres (5.83s)\n"}
+{"Time":"2026-12-09T19:24:32.808183137+03:00","Action":"pass","Package":"loyaltyledger/internal/store","Test":"TestHTTPScenariosWithPostgres","Elapsed":5.83}
+{"Time":"2026-12-09T19:24:32.808189446+03:00","Action":"output","Package":"loyaltyledger/internal/store","Output":"PASS\n"}
+{"Time":"2026-12-09T19:24:32.811024634+03:00","Action":"output","Package":"loyaltyledger/internal/store","Output":"coverage: 73.7% of statements\n"}
+{"Time":"2026-12-09T19:24:33.817424459+03:00","Action":"output","Package":"loyaltyledger/internal/store","Output":"ok  \tloyaltyledger/internal/store\t7.083s\tcoverage: 73.7% of statements\n"}
+{"Time":"2026-12-09T19:24:33.817502135+03:00","Action":"pass","Package":"loyaltyledger/internal/store","Elapsed":7.084}
