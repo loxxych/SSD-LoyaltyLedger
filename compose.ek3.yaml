@@ -1,0 +1,21 @@
+services:
+  app:
+    image: ${EK3_IMAGE:?Set EK3_IMAGE to the candidate image}
+    ports: !override
+      - target: 8080
+        host_ip: 127.0.0.1
+  orderstub:
+    image: ${EK3_IMAGE:?Set EK3_IMAGE to the candidate image}
+    ports: !reset []
+  tests:
+    command:
+      - sh
+      - -ec
+      - |
+        cp -a /src /tmp/project
+        cd /tmp/project
+        go version
+        go mod download
+        go test -race -count=1 -v ./...
+        go vet ./...
+        go build ./...
