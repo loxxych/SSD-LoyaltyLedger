@@ -1,0 +1,13 @@
+{
+  "passed_test_events": 176,
+  "skipped": [],
+  "failures": [],
+  "missing_required_tests": [],
+  "m1_tests": [
+    "TestM1AdminPositiveControls",
+    "TestM1AuthenticationRequiredMatrix",
+    "TestM1NoPrivilegeEscalation",
+    "TestM1SessionLifecycleAndCredentialStorage",
+    "TestM1UserCannotAccessAdminRoutes"
+  ]
+}

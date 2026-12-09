@@ -1,0 +1,133 @@
+name: M1 security checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m1-security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GOTOOLCHAIN: local
+  CGO_ENABLED: '1'
+
+jobs:
+  tests:
+    name: Build and PostgreSQL tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: loyaltyledger_test
+          POSTGRES_USER: loyaltyledger
+          POSTGRES_PASSWORD: ci-ephemeral-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U loyaltyledger -d loyaltyledger_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TEST_DATABASE_URL: postgres://loyaltyledger:ci-ephemeral-password@127.0.0.1:5432/loyaltyledger_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Clear previous test evidence
+        run: |
+          rm -rf -- evidence/m1/tests
+          mkdir -p evidence/m1/tests
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: '1.26.0'
+          cache: true
+      - name: Record PostgreSQL service version and image digest
+        env:
+          POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
+        run: |
+          mkdir -p evidence/m1/tests
+          docker exec "$POSTGRES_CONTAINER_ID" postgres --version > evidence/m1/tests/postgres-version.txt
+          postgres_image_id=$(docker inspect --format '{{.Image}}' "$POSTGRES_CONTAINER_ID")
+          docker image inspect "$postgres_image_id" --format '{{json .RepoDigests}}' > evidence/m1/tests/postgres-image-digests.json
+      - name: Test, vet and build
+        run: bash scripts/m1-checks.sh tests
+      - name: Upload primary results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: m1-tests-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/m1/tests/
+          if-no-files-found: error
+          retention-days: 30
+
+  sast:
+    name: Go security analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Clear previous SAST evidence
+        run: |
+          rm -rf -- evidence/m1/sast
+          mkdir -p evidence/m1/sast
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: '1.26.0'
+          cache: true
+      - name: Install pinned gosec
+        run: go install github.com/securego/gosec/v2/cmd/gosec@v2.22.11
+      - name: Scan production Go packages
+        run: bash scripts/m1-checks.sh sast
+      - name: Upload primary results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: m1-sast-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/m1/sast/
+          if-no-files-found: error
+          retention-days: 30
+
+  secrets:
+    name: Secrets in files and Git history
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Clear previous secrets evidence
+        run: |
+          rm -rf -- evidence/m1/secrets
+          mkdir -p evidence/m1/secrets
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: '1.26.0'
+          cache: true
+      - name: Install pinned Gitleaks
+        run: go install github.com/zricethezav/gitleaks/v8@v8.24.3
+      - name: Scan working files and all fetched history
+        run: bash scripts/m1-checks.sh secrets
+      - name: Upload redacted primary results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: m1-secrets-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/m1/secrets/
+          if-no-files-found: error
+          retention-days: 30

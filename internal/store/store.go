@@ -27,8 +27,7 @@ func Open(ctx context.Context, dsn string) (*Store, error) {
 	db.SetMaxIdleConns(5)
 	db.SetConnMaxLifetime(30 * time.Minute)
 	if err := db.PingContext(ctx); err != nil {
-		db.Close()
-		return nil, err
+		return nil, errors.Join(err, db.Close())
 	}
 	return &Store{db: db}, nil
 }
@@ -425,15 +424,13 @@ func (s *Store) GetStats(ctx context.Context) (*domain.Stats, error) {
 		var count int64
 		var amount domain.Money
 		if err = rows.Scan(&status, &count, &amount); err != nil {
-			rows.Close()
-			return nil, err
+			return nil, errors.Join(err, rows.Close())
 		}
 		stats.OrdersByStatus[status] = count
 		stats.OrdersCount += count
 		stats.TotalAccrued += amount
 	}
-	err = rows.Err()
-	rows.Close()
+	err = errors.Join(rows.Err(), rows.Close())
 	if err != nil {
 		return nil, err
 	}
