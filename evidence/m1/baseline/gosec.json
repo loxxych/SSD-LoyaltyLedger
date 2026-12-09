@@ -1,0 +1,76 @@
+{
+	"Golang errors": {},
+	"Issues": [
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "22",
+				"url": "https://cwe.mitre.org/data/definitions/22.html"
+			},
+			"rule_id": "G304",
+			"details": "Potential file inclusion via variable",
+			"file": "/workspace/scratch/82ae6abeaedd/m1-work/git-base/internal/config/config.go",
+			"code": "40: \t}\n41: \tdata, err := os.ReadFile(path)\n42: \tif err != nil \u0026\u0026 !errors.Is(err, os.ErrNotExist) {\n",
+			"line": "41",
+			"column": "15",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/workspace/scratch/82ae6abeaedd/m1-work/git-base/internal/store/store.go",
+			"code": "435: \terr = rows.Err()\n436: \trows.Close()\n437: \tif err != nil {\n",
+			"line": "436",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/workspace/scratch/82ae6abeaedd/m1-work/git-base/internal/store/store.go",
+			"code": "427: \t\tif err = rows.Scan(\u0026status, \u0026count, \u0026amount); err != nil {\n428: \t\t\trows.Close()\n429: \t\t\treturn nil, err\n",
+			"line": "428",
+			"column": "4",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/workspace/scratch/82ae6abeaedd/m1-work/git-base/internal/store/store.go",
+			"code": "29: \tif err := db.PingContext(ctx); err != nil {\n30: \t\tdb.Close()\n31: \t\treturn nil, err\n",
+			"line": "30",
+			"column": "3",
+			"nosec": false,
+			"suppressions": null
+		}
+	],
+	"Stats": {
+		"files": 13,
+		"lines": 1756,
+		"nosec": 0,
+		"found": 4
+	},
+	"GosecVersion": "dev"
+}

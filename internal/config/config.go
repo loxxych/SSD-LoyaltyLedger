@@ -38,7 +38,8 @@ func Load() (*Config, error) {
 	if path == "" {
 		path = "config.yaml"
 	}
-	data, err := os.ReadFile(path)
+	// CONFIG_FILE is set by the deployer; no HTTP input reaches this path.
+	data, err := os.ReadFile(path) // #nosec G304 -- Reading a deployer-selected configuration file is intentional.
 	if err != nil && !errors.Is(err, os.ErrNotExist) {
 		return nil, err
 	}

@@ -1,0 +1,71 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 545B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.23
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/golang:1.26-alpine
+#3 DONE 1.6s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.23
+#2 DONE 1.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 114B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.26-alpine@sha256:7092ef53ed1c692a612acc4547cd4f7779deff8936f5e12bd0da12e61fc06b95
+#5 resolve docker.io/library/golang:1.26-alpine@sha256:7092ef53ed1c692a612acc4547cd4f7779deff8936f5e12bd0da12e61fc06b95 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/6] FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+#6 resolve docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 974.00kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 3/6] COPY go.mod go.sum ./
+#8 CACHED
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 4/6] RUN go mod download
+#10 CACHED
+
+#11 [build 5/6] COPY . .
+#11 DONE 0.1s
+
+#12 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/loyaltyledger ./cmd/server &&     CGO_ENABLED=0 go build -trimpath -o /out/orderstub ./cmd/orderstub
+#12 DONE 5.7s
+
+#13 [stage-1 2/6] RUN apk add --no-cache ca-certificates && adduser -D -u 10001 app
+#13 CACHED
+
+#14 [stage-1 3/6] WORKDIR /app
+#14 CACHED
+
+#15 [stage-1 4/6] COPY --from=build /out/ /app/
+#15 DONE 0.0s
+
+#16 [stage-1 5/6] COPY config.yaml /app/config.yaml
+#16 DONE 0.0s
+
+#17 [stage-1 6/6] COPY testdata/orders.json /app/testdata/orders.json
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 0.4s done
+#18 exporting manifest sha256:1a49c1ec31c88efefff9cdcb14d71e988ee05a4a7053460bdc0c16fbadcc5ca3 done
+#18 exporting config sha256:6455ce0268818d19593b739981f80a4e7633947325641152759670fdf1cd3719 done
+#18 exporting attestation manifest sha256:c1e6effeb3540d1c37fb05e7e7be905294b7d552838053cc03049a38573ad747 done
+#18 exporting manifest list sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238 done
+#18 naming to docker.io/library/loyaltyledger:ek3-e6aa759 done
+#18 unpacking to docker.io/library/loyaltyledger:ek3-e6aa759 0.1s done
+#18 DONE 0.5s

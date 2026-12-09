@@ -1,0 +1,33 @@
+{
+	"Golang errors": {},
+	"Issues": [
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "22",
+				"url": "https://cwe.mitre.org/data/definitions/22.html"
+			},
+			"rule_id": "G304",
+			"details": "Potential file inclusion via variable",
+			"file": "/workspace/scratch/82ae6abeaedd/m1-work/SSD-LoyaltyLedger-docs-m2-ek3-scaffold/internal/config/config.go",
+			"code": "41: \t// CONFIG_FILE is set by the deployer; no HTTP input reaches this path.\n42: \tdata, err := os.ReadFile(path) // #nosec G304 -- Reading a deployer-selected configuration file is intentional.\n43: \tif err != nil \u0026\u0026 !errors.Is(err, os.ErrNotExist) {\n",
+			"line": "42",
+			"column": "15",
+			"nosec": false,
+			"suppressions": [
+				{
+					"kind": "inSource",
+					"justification": "Reading a deployer-selected configuration file is intentional."
+				}
+			]
+		}
+	],
+	"Stats": {
+		"files": 13,
+		"lines": 1754,
+		"nosec": 1,
+		"found": 0
+	},
+	"GosecVersion": "dev"
+}
