@@ -101,3 +101,68 @@ unset USER_TOKEN ADMIN_TOKEN
 ```
 
 Ожидаются **200, 204, 401, 204, 401**, затем новый вход тем же пользователем и профиль **200**. Блокировка отзывает сессии; разблокировка старые токены не восстанавливает. Сохраните дату, `git rev-parse HEAD`, метод/URL и статусы, без паролей и токенов.
+
+## Сборка и проверка образа кандидата
+
+Из корня репозитория экспортируйте файлы выбранного коммита в отдельный каталог. Docker использует Dockerfile и файлы именно этой версии.
+
+```bash
+revision=e6aa7598af15985cf6389414356879bf1684b7d9
+source_dir=$(mktemp -d)
+git archive "$revision" | tar -xf - -C "$source_dir"
+docker build --platform linux/arm64 --label "org.opencontainers.image.revision=$revision" \
+  -t loyaltyledger:ek3-e6aa759 "$source_dir"
+docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' loyaltyledger:ek3-e6aa759
+```
+
+Для прогона на ранее проверенной сборке загрузите сохраненный архив командой `docker load -i artifacts/loyaltyledger-ek3-e6aa759.tar.gz` и сверьте ID образа с указанным выше. Контрольная сумма архива SHA-256: `8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2`. Архив хранится в репозитории в каталоге `artifacts/`. Проверенный ID образа: `sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238`. Новая сборка из того же коммита может иметь другой ID. Архив и отчеты предыдущего снимка `71f1558` доступны в истории ветки, в коммите `a420f71`.
+
+Для стенда используйте отдельный Compose-проект с новой тестовой базой. Конфигурация берет один готовый образ для API и заглушки. Для запуска ниже нужны Python 3 и учебные параметры из `.env.example`.
+
+```bash
+export EK3_IMAGE=loyaltyledger:ek3-e6aa759
+project_name="loyaltyledger-ek3-$(date +%s)"
+ek3_compose() {
+  docker compose --env-file "$PWD/.env.example" -p "$project_name" \
+    -f "$source_dir/compose.yaml" -f "$PWD/compose.ek3.yaml" "$@"
+}
+ek3_compose --profile local up -d --no-build --wait postgres app orderstub
+python3 scripts/ek3_bonus_check.py "http://$(ek3_compose port app 8080)"
+ek3_compose --profile test run --rm -e REQUIRE_POSTGRES_TESTS=1 tests
+ek3_compose --profile local --profile test down --volumes
+```
+
+Проверка API завершается строкой `PASS`. После начисления ожидается 50.00 баллов, а после списания и повтора остаются 30.00 баллов и одна запись истории. Контейнер `tests` отдельно запускает проверки исходников с PostgreSQL. Последняя команда удаляет контейнеры и временные тома выбранного тестового проекта. [Вывод сборки](../evidence/image-build-e6aa759.txt), [вывод тестов в Compose](../evidence/compose-tests-e6aa759.txt), [вывод проверки API](../evidence/bonus-image-e6aa759.txt).
+
+## Ручная цепочка бонусных операций
+
+Используйте свежий стенд из раздела выше. Для ручного показа выполните шаги до `up --wait` включительно, затем пройдите сценарий ниже. Нужна чистая база, чтобы первый обычный пользователь получил тестовые заказы из заглушки. После ручного показа остановите стенд командой `ek3_compose --profile local --profile test down --volumes`. Для запуска Python-проверки создайте новый чистый стенд.
+
+```bash
+BASE="http://$(ek3_compose port app 8080)"
+TOKEN=$(curl -fsS "$BASE/api/user/register" \
+  -H 'Content-Type: application/json' \
+  -d '{"login":"ek3-demo","password":"ek3-demo-password"}' |
+  python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
+curl -i "$BASE/api/user/orders" -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: text/plain' --data '79927398713'
+curl -i "$BASE/api/user/balance" -H "Authorization: Bearer $TOKEN"
+```
+
+Первый запрос на загрузку дает 202. После фоновой обработки запрос баланса показывает 50.00. Повторите запрос на загрузку того же номера. Ожидается 200, баланс остается 50.00.
+
+```bash
+withdraw() {
+  curl -i "$BASE/api/user/balance/withdraw" -H "Authorization: Bearer $TOKEN" \
+    -H 'Content-Type: application/json' \
+    --data "{\"order\":\"12345678903\",\"sum\":$1}"
+}
+withdraw 20
+withdraw 20
+withdraw 21
+curl -i "$BASE/api/user/balance" -H "Authorization: Bearer $TOKEN"
+curl -i "$BASE/api/user/withdrawals" -H "Authorization: Bearer $TOKEN"
+unset TOKEN
+```
+
+Ожидаются 200, 200 и 409. В балансе 30.00, в истории одна запись на 20.00. Фактический HTTP прогон этого сценария зафиксирован [автоматической проверкой](../evidence/bonus-image-e6aa759.txt).
