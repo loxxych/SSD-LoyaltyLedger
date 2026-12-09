@@ -15,3 +15,36 @@
 52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/tests/source-sha256.json:generic-api-key:34
 52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/tests/source-sha256.json:generic-api-key:35
 52002cea9b983e2c015457385c5368ed96988a8c:evidence/m1/tests/source-sha256.json:generic-api-key:50
+
+# Verified source-file checksums reintroduced by squash merge and rebase.
+# References: CI runs 48420757239 (main) and 48423534781 (bonus branch).
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:56
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:57
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:72
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:28
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:29
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:44
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/sast/source-sha256.json:generic-api-key:34
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/sast/source-sha256.json:generic-api-key:35
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/sast/source-sha256.json:generic-api-key:50
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/secrets/source-sha256.json:generic-api-key:34
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/secrets/source-sha256.json:generic-api-key:35
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/secrets/source-sha256.json:generic-api-key:50
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/tests/source-sha256.json:generic-api-key:34
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/tests/source-sha256.json:generic-api-key:35
+aa32d811f1c813e7f50b83688ee7683e74fa6c98:evidence/m1/tests/source-sha256.json:generic-api-key:50
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:56
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:57
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/SOURCE_VERIFICATION.json:generic-api-key:72
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:28
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:29
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/prior-tests/tests/source-sha256.json:generic-api-key:44
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/sast/source-sha256.json:generic-api-key:34
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/sast/source-sha256.json:generic-api-key:35
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/sast/source-sha256.json:generic-api-key:50
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/secrets/source-sha256.json:generic-api-key:34
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/secrets/source-sha256.json:generic-api-key:35
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/secrets/source-sha256.json:generic-api-key:50
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/tests/source-sha256.json:generic-api-key:34
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/tests/source-sha256.json:generic-api-key:35
+d7fbcd5d8ba56397f46a732d1946574e0ba4e70a:evidence/m1/tests/source-sha256.json:generic-api-key:50
