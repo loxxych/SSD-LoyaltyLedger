@@ -1,0 +1,8 @@
+{
+  "passed_top_level_tests": 27,
+  "passed_subtests": 149,
+  "passed_test_events": 176,
+  "failures": [],
+  "skips": [],
+  "coverage_total": "total:\t\t\t\t\t\t\t(statements)\t\t55.9%"
+}

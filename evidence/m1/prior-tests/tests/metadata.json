@@ -1,0 +1,63 @@
+{
+  "started_at_utc": "2026-12-09T16:24:33.971597+00:00",
+  "mode": "tests",
+  "status": "PASS",
+  "commit": "5a1c39a32c87facfe8665b92bf5a5be18012c7b5",
+  "branch": "ci/m1-security-checks",
+  "working_tree": "M internal/config/config.go\n M internal/store/store.go\n M internal/store/store_test.go\n?? .github/workflows/\n?? evidence/\n?? internal/store/m1_auth_test.go\n?? scripts/",
+  "history_refs": "5a1c39a32c87facfe8665b92bf5a5be18012c7b5 refs/heads/ci/m1-security-checks\n71f15583f5ee1c5b25bbc24650782c1ee43abdd7 refs/heads/main\n71f15583f5ee1c5b25bbc24650782c1ee43abdd7 refs/remotes/origin/HEAD\n5a1c39a32c87facfe8665b92bf5a5be18012c7b5 refs/remotes/origin/docs/m2-ek3-scaffold\n3dbfb368bde40c0c2a16eb15fc2e7c0719b893d7 refs/remotes/origin/fix_task_S01\n71f15583f5ee1c5b25bbc24650782c1ee43abdd7 refs/remotes/origin/main\n6d173e3a1839596b1fd2791341360521ae592663 refs/remotes/origin/sol_EK1\n82c368e43c8bfe16c79a93659101df8289844065 refs/remotes/origin/test/m2-bonus-integrity",
+  "shallow": "false",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "versions": {
+    "python": "3.12.16",
+    "git": "git version 2.56.1",
+    "go": "go version go1.26.0 linux/amd64"
+  },
+  "source_manifest_sha256": "39576f73030a270ca1221b7b0a47694a37bd5685bce76061febae162854bb667",
+  "manifest_scope": "Working files except .git, .idea, __pycache__, evidence, .tools, reports, local .env files and symlinks; .env.example included.",
+  "commands": [
+    {
+      "label": "dependencies",
+      "argv": [
+        "go",
+        "mod",
+        "download"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=15m",
+        "-json",
+        "-coverprofile=evidence/m1/tests/coverage.out",
+        "./..."
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "vet",
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "exit_code": 0
+    }
+  ],
+  "finished_at_utc": "2026-12-09T16:25:17.363031+00:00",
+  "reasons": []
+}
