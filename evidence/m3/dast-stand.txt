@@ -1,0 +1,12 @@
+2026-12-10T02:17:15+03:00
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+Docker 28.5.2
+Python 3.12.3
+postgres (PostgreSQL) 17.12
+loyaltyledger:ek3-e6aa759 sha256:6455ce0268818d19593b739981f80a4e7633947325641152759670fdf1cd3719 container:39e2d32829d566a193c70070fc3560a991cc6c665ee607e018f189a832e7caa1
+loyaltyledger:ek3-e6aa759 sha256:6455ce0268818d19593b739981f80a4e7633947325641152759670fdf1cd3719 container:39e2d32829d566a193c70070fc3560a991cc6c665ee607e018f189a832e7caa1
+docker.io/library/postgres@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0 sha256:7ca836c067afa3803fd1bdfe759372265d0b1918a1cae475a16f4490034b3408 none
+ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c sha256:6dcdf5f96b12b6ee406cffadcb25d47c92b4eecce39bc6d1f5d482e9c4f6b779 container:39e2d32829d566a193c70070fc3560a991cc6c665ee607e018f189a832e7caa1
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+qemu-aarch64 version 8.1.5 (v8.1.5)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers

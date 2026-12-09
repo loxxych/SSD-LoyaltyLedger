@@ -1,0 +1,45 @@
+Archive SHA-256:
+8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2  candidate.tar.gz
+
+OCI archive index:
+{"schemaVersion":2,"mediaType":"application/vnd.oci.image.index.v1+json","manifests":[{"mediaType":"application/vnd.oci.image.index.v1+json","digest":"sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238","size":856,"annotations":{"io.containerd.image.name":"docker.io/library/loyaltyledger:ek3-e6aa759","org.opencontainers.image.ref.name":"ek3-e6aa759"}}]}
+
+Platform manifest:
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "manifests": [
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:1a49c1ec31c88efefff9cdcb14d71e988ee05a4a7053460bdc0c16fbadcc5ca3",
+      "size": 1428,
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:c1e6effeb3540d1c37fb05e7e7be905294b7d552838053cc03049a38573ad747",
+      "size": 566,
+      "annotations": {
+        "vnd.docker.reference.digest": "sha256:1a49c1ec31c88efefff9cdcb14d71e988ee05a4a7053460bdc0c16fbadcc5ca3",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    }
+  ]
+}
+
+Docker archive config and layers:
+[{"Config":"blobs/sha256/6455ce0268818d19593b739981f80a4e7633947325641152759670fdf1cd3719","RepoTags":["loyaltyledger:ek3-e6aa759"],"Layers":["blobs/sha256/0aeae9e5c96856ad8a51ac2a81bf4ce73766c2199992b92fd9302dd7ec7a38de","blobs/sha256/27f73e22e7bfc04cc56fbcb83337ef40e071b44817b6d776360ad51d74ff40d6","blobs/sha256/d8984fe4207b3fbf52aba19ad3138931f85577a284bf4ff7c31bee5c3a7e7f60","blobs/sha256/12cde2e5d7d698b4f35fae41ba7b8160ada548a5f62240fb5dfccf316f733833","blobs/sha256/a40db675e4ed15c544085dc5563386990ac38449b487dafb25d5ba1def6c347c","blobs/sha256/1c0d752039acc71409b1741f4995d267a8e5582d20f84919512aec37e20347eb"]}]
+
+Binaries extracted from image and rebuilt from e6aa7598af15985cf6389414356879bf1684b7d9 (Go 1.26.12, CGO_ENABLED=0, GOOS=linux, GOARCH=arm64, -trimpath):
+650e29a0d1116b24b391c592b777c06be456ff9cfeea11b293677c452b58485a  loyaltyledger
+650e29a0d1116b24b391c592b777c06be456ff9cfeea11b293677c452b58485a  rebuilt-server
+113605e887ce74694f92d31ab1d26df469b47e173853b78d0b170a9ea3f228cd  orderstub
+113605e887ce74694f92d31ab1d26df469b47e173853b78d0b170a9ea3f228cd  rebuilt-stub
+Both byte-for-byte comparisons exited 0.
