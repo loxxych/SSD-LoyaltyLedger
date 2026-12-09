@@ -1,0 +1,15 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sourcegraph-access-token"
+
+[[rules.allowlists]]
+description = "Public upstream fix commit URLs in the two reviewed govulncheck JSON reports"
+condition = "AND"
+regexTarget = "line"
+paths = ['''(?:^|/)evidence/sca-(?:71f1558|e6aa759)/source\.json$''']
+regexes = [
+  '''^\s*"url":\s*"https://go\.googlesource\.com/(?:go|crypto|net)/\+/[a-f0-9]{40}"[,]?\s*$''',
+  '''^\s*"url":\s*"https://github\.com/(?:golang/crypto|go-yaml/yaml)/commit/[a-f0-9]{40}"[,]?\s*$''',
+]

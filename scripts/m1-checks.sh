@@ -45,7 +45,7 @@ case "$mode" in
     fi
     stage=$(mktemp -d)
     python3 scripts/m1-metadata.py stage "$stage"
-    run_check gitleaks-dir gitleaks-dir.stdout.log gitleaks dir "$stage" --redact=100 --exit-code=10 --report-format=json --report-path="$out/gitleaks-dir.json"
-    run_check gitleaks-history gitleaks-history.stdout.log gitleaks git . --log-opts=--all --redact=100 --exit-code=10 --report-format=json --report-path="$out/gitleaks-history.json"
+    run_check gitleaks-dir gitleaks-dir.stdout.log gitleaks dir "$stage" --config=.gitleaks.toml --redact=100 --exit-code=10 --report-format=json --report-path="$out/gitleaks-dir.json"
+    run_check gitleaks-history gitleaks-history.stdout.log gitleaks git . --log-opts=--all --config=.gitleaks.toml --redact=100 --exit-code=10 --report-format=json --report-path="$out/gitleaks-history.json"
     ;;
 esac
