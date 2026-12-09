@@ -1,0 +1,9 @@
+Source SHA: e6aa7598af15985cf6389414356879bf1684b7d9
+Image: sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238 linux/arm64
+postgres (PostgreSQL) 17.11
+Python 3.9.6
+Command: python3 scripts/ek3_bonus_concurrent.py http://127.0.0.1:<compose-port>
+Before: balance 50.00, total withdrawn 0.00, history empty
+Concurrent client requests: [200, 200]; measured client intervals overlap: True
+After: balance 30.00, total withdrawn 20.00, history contains one entry for 20.00
+PASS
