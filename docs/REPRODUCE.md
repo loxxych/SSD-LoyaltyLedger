@@ -47,7 +47,7 @@ bash scripts/m1-checks.sh secrets
 
 Для shallow clone предварительно нужен `git fetch --unshallow`. Ожидаются `sast: PASS`, `secrets: PASS`, код 0. `FAIL` означает находку/провал; `BLOCKED` — недостоверно завершённую проверку. Оба блокируют CI.
 
-Gosec проверяет production Go-пакеты; обоснованное исключение G304 для операторского `CONFIG_FILE` видно через `-track-suppressions`. Gitleaks проверяет рабочие файлы и историю всех загруженных refs, скрывая значения через `--redact=100`. В [.gitleaksignore](../.gitleaksignore) записаны точные fingerprints проверенных контрольных сумм файлов из исходного CI, squash merge и ребейза; глобального отключения правила нет. Исторические отчёты также сканируются; неизвестные форматы и недоступные refs не покрыты.
+Gosec проверяет production Go-пакеты; обоснованное исключение G304 для операторского `CONFIG_FILE` видно через `-track-suppressions`. Gitleaks проверяет рабочие файлы и историю всех загруженных refs, скрывая значения через `--redact=100`. В [.gitleaksignore](../.gitleaksignore) записаны точные fingerprints проверенных контрольных сумм файлов из исходного CI, squash merge и ребейза; глобального отключения правила нет. Для двух машинных отчетов SCA правило поиска токенов исключает только проверенный формат публичных ссылок на коммиты. [Настройка](../.gitleaks.toml) · [F-M2-02](FINDINGS_REGISTER.md#f-m2-02-ссылки-на-исправления-распознаны-как-токены). Исторические отчёты также сканируются; неизвестные форматы и недоступные refs не покрыты.
 
 Отчёты находятся в `evidence/m1/{tests,sast,secrets}`: `metadata.json` содержит команды, версии и коды; `tests.json`, `test-summary.json`, `coverage.out`, `gosec.json`, `gitleaks-dir.json`, `gitleaks-history.json` — первичные результаты. GitHub Actions сохраняет artifacts; отсутствие отчёта не означает PASS.
 
@@ -166,3 +166,20 @@ unset TOKEN
 ```
 
 Ожидаются 200, 200 и 409. В балансе 30.00, в истории одна запись на 20.00. Фактический HTTP прогон этого сценария зафиксирован [автоматической проверкой](../evidence/bonus-image-e6aa759.txt).
+
+## Анализ Go-зависимостей (SCA)
+
+Для повтора на проверенном снимке из корня репозитория подготовьте чистую копию исходников. Скрипту нужны Go, Bash, доступ к Go-модулям и к `vuln.go.dev`.
+
+```bash
+revision=e6aa7598af15985cf6389414356879bf1684b7d9
+sca_script="$PWD/scripts/sca.sh"
+source_dir=$(mktemp -d)
+report_dir=$(mktemp -d)
+git archive "$revision" | tar -xf - -C "$source_dir"
+(cd "$source_dir" && SCA_REVISION="$revision" bash "$sca_script" "$report_dir")
+```
+
+Сценарий использует Go 1.26.12 и govulncheck v1.10.0. В каталоге отчетов появятся `run.txt`, `modules.txt`, `packages.txt`, `source.txt` и `source.json`. Машинный отчет сохраняется потоком JSON. В текстовом режиме код 0 означает отсутствие достижимых находок. По повторному прогону сохранены 20 сигналов на уровне модуля и 0 достижимых вызовов. [Результаты и интерпретация](VERIFICATION.md#avc-m2-sca-анализ-go-зависимостей).
+
+SCA относится к исходникам Go. Проверка готового контейнерного образа относится к направлению M3.
