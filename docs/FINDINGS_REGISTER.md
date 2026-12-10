@@ -1,7 +1,5 @@
 # Findings & Decisions
 
-Первичные результаты исходных проверок M1 находятся в [архиве CI](../evidence/m1/ci-runs.zip). [Итоговые прогоны](VERIFICATION.md#итоговые-прогоны-на-main) связывают результаты на `0823ca4` с первичными артефактами. Команды и версии перечислены в [результатах проверок](VERIFICATION.md).
-
 ## F-M3-01. X-Content-Type-Options
 
 - **Источник и версия объекта.** ZAP 2.17.1, пассивная проверка API на образе `loyaltyledger:ek3-e6aa759`. [Отчёт](../evidence/m3/zap-alerts.json).
