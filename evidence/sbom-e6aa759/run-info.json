@@ -1,0 +1,17 @@
+{
+  "source_commit": "e6aa7598af15985cf6389414356879bf1684b7d9",
+  "source_kind": "git archive",
+  "image_id": "sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238",
+  "image_tags": [
+    "loyaltyledger:ek3-e6aa759"
+  ],
+  "image_platform": "linux/arm64",
+  "image_archive": "loyaltyledger-ek3-e6aa759.tar.gz",
+  "image_archive_sha256": "8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2",
+  "syft_image": "anchore/syft:v1.57.1@sha256:03215d0e98b661d0ecbc8575dbc14d65be1743b5de5df6410aecb7e80f95b060",
+  "syft_version": "1.57.1",
+  "scope": "squashed",
+  "format": "cyclonedx-json",
+  "source_target": "dir:/scan/source",
+  "image_target": "docker-archive:/scan/image.tar"
+}
