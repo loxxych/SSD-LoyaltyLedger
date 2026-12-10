@@ -206,6 +206,8 @@ bash scripts/m1-checks.sh tests
 
 ## Материалы ЕК3
 
+Сдаваемый комплект фиксируется полным SHA коммита или тегом `ek3`. Проверенный образ собран из `e6aa759`, а итоговые прогоны CI выполнены на `0823ca4`, куда вошла проверка Order Service. Версии, архив и стенды перечислены в [индексе свидетельств](docs/EVIDENCE_INDEX.md#рассматриваемый-кандидат).
+
 - [Индекс свидетельств](docs/EVIDENCE_INDEX.md), [свойства безопасности](docs/SECURITY_EVIDENCE.md) и [цепочки исправления](docs/DEFECT_EVIDENCE_CHAIN.md).
 - [Автоматизированные проверки](docs/VERIFICATION.md), [реестр находок](docs/FINDINGS_REGISTER.md) и [решение о выпуске](docs/RELEASE_DECISION.md).
 - [Воспроизведение](docs/REPRODUCE.md), [вклад участников](docs/CONTRIBUTIONS.md) и [использование ИИ](docs/AI_USAGE.md).

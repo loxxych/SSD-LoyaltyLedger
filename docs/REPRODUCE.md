@@ -1,6 +1,11 @@
 # Воспроизведение проверок
 
-Из корня Git-репозитория; нужны Go **1.26.0**, Python 3, Git, C-компилятор для `-race`, Docker. Для сопоставления с сохраненным CI используйте проверенный снимок `e6aa7598af15985cf6389414356879bf1684b7d9`. Фактические результаты, включая версию исходного прогона, доступны в [VERIFICATION.md](VERIFICATION.md).
+## Кандидат и среда
+
+- Для итоговых проверок используйте корень сдаваемого комплекта, зафиксированного SHA или тегом `ek3`. Здесь находятся скрипты, дополнительный тест Order Service, Compose-конфигурация и архив образа.
+- Для сравнения с CI используйте интегрированный снимок `0823ca473c67a9a8779e44d519a637ab6cd70f51`. Тесты, vet, сборка, SAST и поиск секретов выполнены на Linux с Go 1.26.0, тесты использовали PostgreSQL 17.12. Для локального запуска нужны Python 3, Git, C-компилятор для `-race` и Docker.
+- Для повторной сборки образа используйте исходники `e6aa7598af15985cf6389414356879bf1684b7d9`. Для повторения сохраненных HTTP-проверок с тем же образом используйте [архив](#сборка-и-проверка-образа-кандидата). Среды SCA, SBOM и M3 приведены в соответствующих разделах.
+- Сверяйте фактические результаты с [VERIFICATION.md](VERIFICATION.md).
 
 ## Автоматические проверки
 
@@ -25,7 +30,7 @@ go tool cover -func=evidence/m1/tests/coverage.out
 
 Скрипт выполняет `go mod download`, `go test -race -count=1 -timeout=15m -json -coverprofile=evidence/m1/tests/coverage.out ./...`, `go vet ./...`, `go build ./...`.
 
-Ожидаются `tests: PASS`, код 0, 176 успешных событий без пропусков; покрытие — 55,9%. Тесты создают отдельные схемы БД. Отсутствие PostgreSQL/обязательного теста не считается успехом. Только цепочка M1:
+Ожидаются `tests: PASS`, код 0 и 186 успешных тестовых событий в интегрированном наборе: 28 тестов и 158 подтестов без пропусков. Исторический прогон на `e6aa759` дал 176 успешных событий и покрытие 55,9%. Тесты создают отдельные схемы БД. Скрипт требует PostgreSQL и запуск обязательных тестов. Для отдельного запуска цепочки M1 выполните:
 
 ```bash
 REQUIRE_POSTGRES_TESTS=1 go test -race -count=1 -v ./internal/store -run '^TestM1'
@@ -104,18 +109,23 @@ unset USER_TOKEN ADMIN_TOKEN
 
 ## Сборка и проверка образа кандидата
 
-Из корня репозитория экспортируйте файлы выбранного коммита в отдельный каталог. Docker использует Dockerfile и файлы именно этой версии.
+Из корня сдаваемого комплекта экспортируйте исходники образа в отдельный каталог. Этот каталог нужен для Compose и для повторной сборки.
 
 ```bash
 revision=e6aa7598af15985cf6389414356879bf1684b7d9
 source_dir=$(mktemp -d)
 git archive "$revision" | tar -xf - -C "$source_dir"
-docker build --platform linux/arm64 --label "org.opencontainers.image.revision=$revision" \
-  -t loyaltyledger:ek3-e6aa759 "$source_dir"
-docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' loyaltyledger:ek3-e6aa759
 ```
 
-Для прогона на ранее проверенной сборке загрузите сохраненный архив командой `docker load -i artifacts/loyaltyledger-ek3-e6aa759.tar.gz`. Контрольная сумма архива SHA-256: `8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2`. Сверьте ID образа `sha256:6455ce0268818d19593b739981f80a4e7633947325641152759670fdf1cd3719` командой `docker image inspect loyaltyledger:ek3-e6aa759 --format '{{.Id}}'`. Digest OCI-индекса `sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238` указан в архиве. Новая сборка из того же коммита может иметь другой ID. Архив и отчеты предыдущего снимка `71f1558` доступны в истории ветки, в коммите `a420f71`.
+Для проверки процесса сборки используйте отдельный тег:
+
+```bash
+docker build --platform linux/arm64 --label "org.opencontainers.image.revision=$revision" \
+  -t loyaltyledger:ek3-e6aa759-rebuilt "$source_dir"
+docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' loyaltyledger:ek3-e6aa759-rebuilt
+```
+
+Для прогона на ранее проверенной сборке загрузите сохраненный архив командой `docker load -i artifacts/loyaltyledger-ek3-e6aa759.tar.gz`. Контрольная сумма архива SHA-256: `8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2`. Сверьте ID образа `sha256:6455ce0268818d19593b739981f80a4e7633947325641152759670fdf1cd3719` командой `docker image inspect loyaltyledger:ek3-e6aa759 --format '{{.Id}}'`. Digest OCI-индекса `sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238` указан в архиве. Новая сборка из того же коммита может иметь другой ID. Сохраненные отчеты по предыдущему снимку `71f1558` описаны в [истории SCA и SBOM](VERIFICATION.md#avc-m2-sca-анализ-go-зависимостей).
 
 Для стенда используйте отдельный Compose-проект с новой тестовой базой. Конфигурация берет один готовый образ для API и заглушки. Для запуска ниже нужны Python 3 и учебные параметры из `.env.example`.
 
@@ -132,7 +142,7 @@ ek3_compose --profile test run --rm -e REQUIRE_POSTGRES_TESTS=1 tests
 ek3_compose --profile local --profile test down --volumes
 ```
 
-Проверка API завершается строкой `PASS`. После начисления ожидается 50.00 баллов, а после списания и повтора остаются 30.00 баллов и одна запись истории. Контейнер `tests` отдельно запускает проверки исходников с PostgreSQL. Последняя команда удаляет контейнеры и временные тома выбранного тестового проекта. [Вывод сборки](../evidence/image-build-e6aa759.txt), [вывод тестов в Compose](../evidence/compose-tests-e6aa759.txt), [вывод проверки API](../evidence/bonus-image-e6aa759.txt).
+Проверка API завершается строкой `PASS`. После начисления ожидается 50.00 баллов, а после списания и повтора остаются 30.00 баллов и одна запись истории. Контейнер `tests` запускает проверки экспортированных исходников `e6aa759` с PostgreSQL 17.11. Для полного набора с тестом Order Service используйте [интегрированный комплект](#автоматические-проверки). Последняя команда удаляет контейнеры и временные тома выбранного тестового проекта. [Вывод сборки](../evidence/image-build-e6aa759.txt), [вывод тестов в Compose](../evidence/compose-tests-e6aa759.txt), [вывод проверки API](../evidence/bonus-image-e6aa759.txt).
 
 ## Ручная цепочка бонусных операций
 
@@ -194,7 +204,7 @@ image_archive=artifacts/loyaltyledger-ek3-e6aa759.tar.gz
 bash scripts/sbom.sh e6aa759 "$image_archive" "$output_dir"
 ```
 
-Ожидаемые файлы: `source.cdx.json`, `image.cdx.json` и `run-info.json`. SHA исходников и ID образа записываются в ведомости и метаданные. Чтобы отдельно получить разрешенный граф Go, выполните `GOTOOLCHAIN=go1.26.12 go list -m all` в снимке исходников `e6aa759`. [Результаты и интерпретация](VERIFICATION.md#avc-m2-sbom-ведомость-компонентов).
+Ожидаемые файлы: `source.cdx.json`, `image.cdx.json` и `run-info.json`. SHA исходников и digest OCI-индекса записываются в ведомости и метаданные. В первичных метаданных digest указан в поле `image_id`. [Связь с Docker image ID](../evidence/m3/image-identity.txt). Чтобы отдельно получить разрешенный граф Go, выполните `GOTOOLCHAIN=go1.26.12 go list -m all` в снимке исходников `e6aa759`. [Результаты и интерпретация](VERIFICATION.md#avc-m2-sbom-ведомость-компонентов).
 
 ## Параллельный повтор списания через API
 
@@ -209,7 +219,7 @@ ek3_compose --profile local --profile test down --volumes
 
 ## Воспроизведение M3
 
-Команды выполняются из корня проекта в Bash. Для интеграционного сценария нужны Go 1.26.12 и тестовый PostgreSQL 17.12. Задайте `TEST_DATABASE_URL` для временной БД с правом `CREATE SCHEMA`, как в разделе тестов, и загрузите зависимости командой `go mod download`.
+Команды выполняются из корня сдаваемого комплекта в Bash. Этот комплект содержит `internal/store/m3_order_service_test.go` и скрипт DAST. Для воспроизведения локального прогона M3 используйте Go 1.26.12 и тестовый PostgreSQL 17.12. Задайте `TEST_DATABASE_URL` для временной БД с правом `CREATE SCHEMA`, как в разделе тестов, и загрузите зависимости командой `go mod download`.
 
 ```bash
 REQUIRE_POSTGRES_TESTS=1 go test -race -count=1 -v \
