@@ -115,7 +115,7 @@ docker build --platform linux/arm64 --label "org.opencontainers.image.revision=$
 docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' loyaltyledger:ek3-e6aa759
 ```
 
-Для прогона на ранее проверенной сборке загрузите сохраненный архив командой `docker load -i artifacts/loyaltyledger-ek3-e6aa759.tar.gz` и сверьте ID образа с указанным выше. Контрольная сумма архива SHA-256: `8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2`. Архив хранится в репозитории в каталоге `artifacts/`. Проверенный ID образа: `sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238`. Новая сборка из того же коммита может иметь другой ID. Архив и отчеты предыдущего снимка `71f1558` доступны в истории ветки, в коммите `a420f71`.
+Для прогона на ранее проверенной сборке загрузите сохраненный архив командой `docker load -i artifacts/loyaltyledger-ek3-e6aa759.tar.gz`. Контрольная сумма архива SHA-256: `8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2`. Сверьте ID образа `sha256:6455ce0268818d19593b739981f80a4e7633947325641152759670fdf1cd3719` командой `docker image inspect loyaltyledger:ek3-e6aa759 --format '{{.Id}}'`. Digest OCI-индекса `sha256:cc19d642aac567e07e32f670e24f3015fdacf52b4b548b9ad7cdf20acb31b238` указан в архиве. Новая сборка из того же коммита может иметь другой ID. Архив и отчеты предыдущего снимка `71f1558` доступны в истории ветки, в коммите `a420f71`.
 
 Для стенда используйте отдельный Compose-проект с новой тестовой базой. Конфигурация берет один готовый образ для API и заглушки. Для запуска ниже нужны Python 3 и учебные параметры из `.env.example`.
 
@@ -206,3 +206,44 @@ ek3_compose --profile local --profile test down --volumes
 ```
 
 Сценарий регистрирует учебного пользователя, открывает вторую сессию и проверяет начальный баланс и пустую историю. Для успеха нужны пересечение клиентских интервалов, оба статуса 200, остаток 30.00 и ровно одна запись на 20.00. [Вывод прогона](../evidence/bonus-api-concurrent-e6aa759.txt).
+
+## Воспроизведение M3
+
+Команды выполняются из корня проекта в Bash. Для интеграционного сценария нужны Go 1.26.12 и тестовый PostgreSQL 17.12. Задайте `TEST_DATABASE_URL` для временной БД с правом `CREATE SCHEMA`, как в разделе тестов, и загрузите зависимости командой `go mod download`.
+
+```bash
+REQUIRE_POSTGRES_TESTS=1 go test -race -count=1 -v \
+  -run '^TestOrderServiceFailureDoesNotChangeLedger$' ./internal/store
+```
+
+Ожидаются восемь успешных негативных подтестов с неизменным балансом 50,00 и положительный контроль с балансом 40,00 и одной записью списания. Для полного прогона используйте `REQUIRE_POSTGRES_TESTS=1 go test -race -count=1 -json ./...`, `go vet ./...` и `go build ./...`. [Протокол цепочки](../evidence/m3/order-tests.jsonl).
+
+### Скан образа и DAST
+
+Используйте [архив образа команды](../artifacts/loyaltyledger-ek3-e6aa759.tar.gz). Пути вывода используют временный каталог для сравнения с сохранёнными первичными результатами.
+
+```bash
+output=$(mktemp -d)
+candidate=artifacts/loyaltyledger-ek3-e6aa759.tar.gz
+sha256sum "$candidate"
+docker load -i "$candidate"
+docker image inspect loyaltyledger:ek3-e6aa759 --format '{{.Id}} {{.Os}}/{{.Architecture}}'
+```
+
+Сверьте SHA-256 архива `8190285922582c7bc098c820d320ce76584fcc13f06533ec6e6a2ae49b0c68d2` и ID образа `sha256:6455ce0268818d19593b739981f80a4e7633947325641152759670fdf1cd3719`. [OCI-идентификаторы и сверка сборки](../evidence/m3/image-identity.txt).
+
+```bash
+trivy image --input "$candidate" --scanners vuln --list-all-pkgs \
+  --format json --output "$output/trivy-image.json"
+trivy --version > "$output/trivy-version.txt"
+```
+
+На Trivy 0.77.0 с базой от 09.12.2026 19:19 UTC было 50 записей. С более новой базой сравнивайте версии пакетов и идентификаторы CVE. [Инструкция Trivy по образам](https://trivy.dev/docs/latest/target/container_image/).
+
+Для DAST нужны Linux или WSL2 с Docker Engine в том же Linux-окружении, `nsenter`, `ip`, curl, Python 3 и возможность войти в сетевой namespace процесса Docker. Запускайте следующую команду с соответствующими правами. На `x86_64` для архива `arm64` задайте `M3_QEMU_AARCH64` с абсолютным путём к статическому `qemu-aarch64`; исходный прогон был на QEMU 8.1.5. На `arm64` и при готовой эмуляции Docker эта переменная не нужна.
+
+```bash
+M3_OUTPUT_DIR="$output" bash scripts/m3-dast.sh
+```
+
+Ожидаются успешные проверки 16 пар метод/маршрут, ответы с действующими токенами двух ролей и очередь ZAP 0. Количество повторных запросов баланса зависит от времени обработки заказа. Результаты записываются в `zap-run.json`, `zap-alerts.json` и `dast-stand.txt`. Стенд использует временную БД и удаляет свои контейнеры после прогона. [Пассивный анализ ZAP](https://www.zaproxy.org/docs/desktop/addons/passive-scanner/).

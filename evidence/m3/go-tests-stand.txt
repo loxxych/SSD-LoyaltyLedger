@@ -1,0 +1,11 @@
+Test checkout: 1938eefa119bb643a73ac5231339e08090a41de2
+2026-12-10T02:18:39+03:00
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+go version go1.26.12 linux/amd64
+postgres (PostgreSQL) 17.12
+docker.io/library/postgres@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0 sha256:7ca836c067afa3803fd1bdfe759372265d0b1918a1cae475a16f4490034b3408
+go test exit=0
+go vet exit=0
+go build exit=0
+28 tests and 158 subtests passed. No failed or skipped tests.
+order-tests.jsonl contains original JSON events filtered by the eight Order Service test names.
