@@ -1,0 +1,6 @@
+Source SHA: e6aa7598af15985cf6389414356879bf1684b7d9
+Target: linux/arm64 CGO_ENABLED=0
+go version go1.26.12 linux/arm64
+Scanner: govulncheck v1.10.0
+Database: https://vuln.go.dev
+Source scan exit code: 0
